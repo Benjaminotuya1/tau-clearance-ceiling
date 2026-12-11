@@ -95,7 +95,7 @@ def title_page():
         ("Tables", "3 (Tables 1-3, main text)"),
         ("Figures", "3 (Figs. 1-3, main text)"),
         ("References", "45"),
-        ("Supplementary material", "1 file (Tables S1-S4, Notes S1-S2)"),
+        ("Supplementary material", "1 file (Tables S1-S5, Notes S1-S3)"),
         ("Keywords", "tau; targeted protein degradation; clearance kinetics; "
                      "Alzheimer's disease; tau PET; mathematical model"),
     ]

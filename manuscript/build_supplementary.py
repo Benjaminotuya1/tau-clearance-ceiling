@@ -185,6 +185,40 @@ def main():
                   wp["r_rate_ci"][0], wp["r_rate_ci"][1],
                   wp["adjusted"]["t_rate"], wp["adjusted"]["t_level"]))
 
+    # ---------------------------------------------------------------- Table S5
+    O = json.load(open(os.path.join(RES, "v5_out_of_sample.json"), encoding="utf-8"))
+
+    def prow(label, d):
+        r = "%.3f" % d["r"]
+        if r.startswith("-"):
+            r = "\u2212" + r[1:]
+        pv = "< 0.001" if d["p"] < 0.001 else "%.3f" % d["p"]
+        return [label, r, pv, "%.3f" % d["r2"], d["n"]]
+
+    rows = []
+    for lab, key in [("All participants", "all"),
+                     ("Amyloid-positive", "amyloid_pos"),
+                     ("Amyloid-negative", "amyloid_neg")]:
+        if key not in O:
+            continue
+        rows.append(prow(lab + ": tau level at scan 1", O[key]["level_to_late"]))
+        rows.append(prow(lab + ": slope from scans 1-2", O[key]["early_to_late"]))
+    j = O["joint_pos"]
+    rows.append(["Amyloid-positive, joint model", "\u2014", "\u2014", "%.3f" % j["r2"], j["n"]])
+    rows.append(["  level (standardised)", "\u03b2 %.3f, t %.2f" % (j["beta_level"], j["t_level"]),
+                 "\u2014", "\u2014", ""])
+    rows.append(["  early slope (standardised)", "\u03b2 %.3f, t %.2f" % (j["beta_early"], j["t_early"]),
+                 "\u2014", "\u2014", ""])
+    table(d, "Table S5. Split-window test: does the level at scan 1 predict the slope measured over later scans?",
+          ["Group and predictor", "r (or standardised \u03b2)", "p", "R\u00b2", "n"], rows,
+          widths=[6.2, 4.2, 2.6, 2.4, 1.6],
+          note="Level is the meta-temporal SUVR at the first scan; the outcome is the slope fitted to scans 2..n "
+               "(at least two later scans spanning at least 0.5 yr, and at least 0.4 yr between the first two "
+               "scans). Amyloid-positive participants: level does not predict later accumulation and the early "
+               "slope does so only marginally. Amyloid-negative participants show the opposite pattern, which "
+               "we attribute to shared measurement error at the tracer floor rather than to a biological "
+               "signal.")
+
     # ---------------------------------------------------------------- Note S2
     para(d, "Note S2. Falsification thresholds and the limits of what is claimed",
          11.5, bold=True, before=10)
@@ -198,7 +232,10 @@ def main():
         "comparable to the level association (\u0394R\u00b2 > 0.10, partial F > 20), the "
         "core claim of the paper fails. (iii) If direct measurement establishes a "
         "human brain tau turnover half-life longer than 8.3 years, the crossover logic "
-        "is void and biological clearance alone would suffice.",
+        "is void and biological clearance alone would suffice. The margin on the third is wide: 8.3 years "
+        "is about 150 times the upper end of the measured range for soluble protein (20 days), and 57 "
+        "years about 1,000 times it, so turnover would have to be wrong by two to three orders of "
+        "magnitude before the conclusion inverted.",
         "What is not claimed: the paper does not predict trial outcomes, does not "
         "assert that any specific modality will fail, and does not estimate a "
         "treatment effect. The months-bought quantity is an association-based upper "

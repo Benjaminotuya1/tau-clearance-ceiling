@@ -16,7 +16,7 @@ Route: subscription (no article processing charge)
 | `04_Figures/Fig1-3.png` | figures at 300 dpi, uploaded separately as well as embedded | complete |
 | `05_Reference_Audit.csv` | DOI, journal, year, volume, pages, match score, role for each of 45 entries | complete |
 | `06_Suggested_Reviewers.md` | five names with rationale and conflict statement | complete |
-| `07_Supplementary_Material_JTB.pdf` (and `.docx`) | Tables S1-S4, Notes S1-S3 | complete |
+| `07_Supplementary_Material_JTB.pdf` (and `.docx`) | Tables S1-S5, Notes S1-S3 | complete |
 
 Order of upload in Editorial Manager: cover letter, title page, manuscript,
 figures (separately), supplementary, reference audit (as "other").
@@ -26,16 +26,16 @@ figures (separately), supplementary, reference audit (as "other").
 - [x] Title, author, affiliation (Ahmadu Bello University), corresponding e-mail, ORCID on title page.
 - [x] Abstract, 272 words, unstructured, no citations.
 - [x] Six keywords.
-- [x] Main text 5,180 words from Introduction to Conclusions, IMRaD order with numbered sections 1-5.
+- [x] Main text 5,489 words from Introduction to Conclusions, IMRaD order with numbered sections 1-5.
 - [x] Continuous line numbers in the margin of the main document (Word field, restarts never).
 - [x] Page numbers in the footer.
-- [x] Three tables, each called out in the text (Table 1 twice, Table 2 twice, Table 3 four times).
+- [x] Four reporting units: three main-text tables and five supplementary tables, each called out in the text (Table 1 twice, Table 2 twice, Table 3 four times).
 - [x] Three figures, each called out in the text (Fig. 1 four times, Fig. 2 three times, Fig. 3 three times), with captions that state what is plotted and what the reader should see.
 - [x] Every table and figure caption self-contained; no caption refers to text not present.
 - [x] 45 references, all cited in the text at least once, none cited that is absent from the list, no uncited entries.
 - [x] Author-date citation style, alphabetical reference list, DOIs given as resolvable https links.
 - [x] Declarations: funding, competing interests, ethics, consent, data availability, code availability, author contributions, use of AI, ORCID.
-- [x] Supplementary material cross-referenced from Methods 2.5, with Table S1-S4 and Note S1-S3 mapped to the sections they support.
+- [x] Supplementary material cross-referenced from Methods 2.5, with Tables S1-S5 and Notes S1-S3 mapped to the sections they support.
 - [x] No claim of a treatment effect; the months-bought quantity is labelled an association-based upper bound wherever it appears.
 - [x] Falsification conditions stated in the text (Section 4.2) and repeated in Note S2.
 

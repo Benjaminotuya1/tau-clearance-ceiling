@@ -490,7 +490,8 @@ para("Supplementary material reports the full turnover grid behind Table 1 (Tabl
      "intervals and drift variants behind Fig. 2 (Table S2), the sample-size grid and minimum detectable "
      "effects (Table S3), the nested model comparison (Table S4), the data provenance and variable "
      "construction (Note S1), the falsification thresholds with the limits of what is claimed (Note S2), and "
-     "the reference-verification protocol with the audit table that lists a DOI and match score for every "
+     "the split-window regressions (Table S5), and the reference-verification protocol with the audit table "
+     "that lists a DOI and match score for every "
      "citation (Note S3).")
 
 # ------------------------------------------------------------------ 3 Results
@@ -550,7 +551,7 @@ para("The contrast matters for the model because it supplies the value of g that
      "scale of the problem in absolute terms: a participant entering a trial at 1.43 SUVR adds 0.04 SUVR "
      "per year, so an eighteen-month trial observes a change of about 0.06 SUVR against a between-person "
      "standard deviation of 0.34. The signal is small relative to the variance, which is why trial size "
-     "matters \u2014 and, as Section 3.5 shows, why it does not matter much.")
+     "matters \u2014 and, as Section 3.6 shows, why it does not matter much.")
 
 h2("3.3. Level predicts decline; rate does not")
 para("Amyloid burden alone explained 13.9% of the variance in CDR-SB slope (\u03b2 = 0.0104 points/yr per "
@@ -599,7 +600,26 @@ legend("Units: amyloid in Centiloid, tau level in SUVR, tau rate in SUVR/yr. The
        "\u03b2 for level is therefore in points over the interval rather than points per year. Bootstrap "
        "95% CI for \u03b2 of tau level: 1.04\u20132.09.")
 
-h2("3.4. What clearance can buy is capped by the turnable fraction")
+h2("3.4. A split-window test separates level from rate")
+para("Two objections survive the statistics taken in isolation: that level and rate are the same quantity "
+     "measured twice, and that the level association is regression to the mean. Both can be tested by "
+     "measuring them in different windows. Among 97 amyloid-positive participants with at least three tau "
+     "PET scans, the level at the first scan did not predict the accumulation estimated over the later "
+     "scans (r = 0.05, p = 0.61, R\u00b2 = 0.003), and the slope fitted to the first two scans predicted the "
+     "later slope weakly at best (r = 0.13, p = 0.21); in a joint model neither predictor survived "
+     "(standardised \u03b2 0.03 and 0.06; t = 0.82 and 1.41). The clinical association with level is therefore "
+     "not a proxy for accumulation: state and flux are separable within the same person, which is what "
+     "allows one to predict decline while the other does not.")
+
+para("In the 131 amyloid-negative participants the sign reverses: level did predict later accumulation "
+     "(r = 0.37, p < 0.001) and the early slope did not. We read this as a floor effect rather than a "
+     "biological one, because in that range the SUVR sits a few noise units above the tracer floor and "
+     "both \u201clevel\u201d and \u201cslope\u201d are dominated by the same measurement error. It is reported "
+     "because it is the one place in which these data say something other than the result we expected, and "
+     "it does not affect the analytic sample, which is amyloid-positive by definition. Table S5 gives the "
+     "regressions in full.")
+
+h2("3.5. What clearance can buy is capped by the turnable fraction")
 para("Because the observable reduction is capped at f, the clinical benefit is linear in f and independent "
      "of potency above the threshold set by the inequality. Table 3 and Fig. 2B give the CDR-SB benefit over "
      "eighteen months for turnable fractions from 0.05 to 0.50, computed from the measured association "
@@ -644,7 +664,7 @@ legend("f, fraction of the PET-visible burden in a pool that turnover can reach.
        "correspond to untreated declines of 1.29 and 2.40 CDR-SB points per year. All values are "
        "association-based upper bounds on a perfect degrader of the turnable pool, not trial predictions.")
 
-h2("3.5. Trial size is not the obstacle")
+h2("3.6. Trial size is not the obstacle")
 para("At the observed between-participant standard deviation of the tau slope (0.0853 SUVR/yr), a two-arm "
      "trial with 80% power requires 286 participants per arm to detect a 0.020 SUVR/yr difference in "
      "accumulation rate, 127 for 0.030, 67 for the full measured rate of 0.041, and 32 for 0.060 "
@@ -712,7 +732,10 @@ para("The claims in this paper are falsifiable in three specific ways, and a ref
      "or with a repeat-scan reliability correction \u2014 then flux becomes the endpoint and the level-rate "
      "dissociation reported here is an artefact of noise. Third, if the turnover half-life of human brain tau "
      "proves to exceed 8.3 years, then a three-fold degrader no longer removes a quarter of the pool within "
-     "two years, and potency becomes binding again. Each of these is a measurement, not an argument.")
+     "two years, and potency becomes binding again. Each of these is a measurement, not an argument, and "
+     "the margin on the third is wide: 8.3 years is 150 times the upper end of the measured range for "
+     "soluble protein (20 days), and 57 years is about 1,000 times it, so turnover would have to be "
+     "wrong by two to three orders of magnitude before the conclusion inverted.")
 
 para("The third is the one that cannot be settled with existing data and the one this paper is least able "
      "to defend against. The half-lives used here, two to twenty days, are those of soluble cytosolic "

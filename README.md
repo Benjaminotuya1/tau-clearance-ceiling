@@ -18,7 +18,9 @@ consequence - the change in tau PET - is therefore bounded by the fraction of th
 pool the modality can actually reach, not by its binding affinity. Measured
 against a cohort with serial tau PET, the measured rate of accumulation agrees
 with the algebra, and the quantity that carries cognitive signal turns out to be
-the tau *level*, not its *rate*.
+the tau *level*, not its *rate*; and the level at one scan does not predict the
+slope over later scans in the same person, so the two quantities are separable
+within an individual and not merely two views of one latent variable.
 
 ## The numbers
 
@@ -33,6 +35,8 @@ within person                dtau vs dCDR-SB r = 0.209 (0.058-0.350); rate r = 0
 months bought (f = 0.2)      4.55 months over 18 mo (95% CI 3.23-6.48)
 power, rate endpoint         286/127/67/32/18 per arm at 0.02/0.03/0.0414/0.06/0.08
 power, level endpoint        15-22 per arm for a 20-25% reduction
+split-window (n = 228)       amyloid+: scan-1 level -> later slope r = 0.05 (p = 0.61)
+                             amyloid+: early slope -> later slope r = 0.13 (p = 0.21)
 ```
 
 ## Files
@@ -43,9 +47,11 @@ analysis/make_figures.py        Figures 1-3
 analysis/build_references.py    Crossref/PubMed resolution of all 45 references
 analysis/build_manuscript.py    manuscript body, three tables, embedded figures, reference list
 analysis/build_frontmatter.py   title page and cover letter
-analysis/build_supplementary.py Tables S1-S4, Notes S1-S3
+analysis/build_supplementary.py Tables S1-S5, Notes S1-S3
+analysis/v5_split_window.py    split-window test (level at scan 1 vs slope over later scans)
 results/v4_robustness.json      every number quoted in the text
 results/v4_tables.csv           Tables 1-3 in machine-readable form
+results/v5_out_of_sample.json   split-window regressions (aggregate; participant-level table not distributed)
 results/references.json         the 45 verified references, field by field
 figures/                        Figures 1-3 (300 dpi PNG)
 manuscript/                     manuscript, supplementary file, title page, cover letter,
@@ -61,6 +67,7 @@ python analysis/make_figures.py         # writes figures/Fig1-3
 python analysis/build_references.py     # needs network; writes results/references.json
 python analysis/build_manuscript.py     # writes manuscript/Manuscript_JTB.docx
 python analysis/build_supplementary.py  # writes manuscript/Supplementary_Material_JTB.docx
+python analysis/v5_split_window.py      # needs ADNI access; writes results/v5_out_of_sample.json
 python analysis/build_frontmatter.py    # writes title page and cover letter
 ```
 
@@ -91,8 +98,9 @@ The work that precedes this and is cited rather than claimed includes:
 
 What this repository adds: the clearance-side inequality stated as a falsifiable
 bound, its calibration against measured accumulation, the level-versus-rate
-dissociation with a within-person check, and the conversion of both into sample
-sizes.
+dissociation, a split-window test showing that a participant's tau level does not
+predict that same participant's later accumulation, and the conversion of both
+into sample sizes.
 
 ## License
 
