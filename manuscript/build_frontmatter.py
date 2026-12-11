@@ -96,8 +96,8 @@ def title_page():
         ("Figures", "3 (Figs. 1-3, main text)"),
         ("References", "45"),
         ("Supplementary material", "1 file (Tables S1-S4, Notes S1-S2)"),
-        ("Keywords", "tau protein; protein turnover; amyloid-beta; Alzheimer disease; "
-                     "kinetic modelling; clinical trial design"),
+        ("Keywords", "tau; targeted protein degradation; clearance kinetics; "
+                     "Alzheimer's disease; tau PET; mathematical model"),
     ]
     para(d, "Manuscript metrics", 11.5, bold=True, space_before=12, space_after=2)
     for k, v in rows:

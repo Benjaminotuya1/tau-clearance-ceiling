@@ -24,9 +24,9 @@ figures (separately), supplementary, reference audit (as "other").
 ## 2. Manuscript contents
 
 - [x] Title, author, affiliation (Ahmadu Bello University), corresponding e-mail, ORCID on title page.
-- [x] Abstract, 279 words, unstructured, no citations.
+- [x] Abstract, 272 words, unstructured, no citations.
 - [x] Six keywords.
-- [x] Main text 5,231 words from Introduction to Conclusions, IMRaD order with numbered sections 1-5.
+- [x] Main text 5,180 words from Introduction to Conclusions, IMRaD order with numbered sections 1-5.
 - [x] Continuous line numbers in the margin of the main document (Word field, restarts never).
 - [x] Page numbers in the footer.
 - [x] Three tables, each called out in the text (Table 1 twice, Table 2 twice, Table 3 four times).
@@ -70,7 +70,7 @@ list depends on a citation that could not be resolved.
 
 ## 6. Known limits, stated rather than hidden
 
-- The abstract is 279 words, within Elsevier's usual 300-word guidance; if the
+- The abstract is 272 words, within Elsevier's usual 300-word guidance; if the
   journal's system enforces a lower limit, Section 2 of the abstract (the cohort
   description) is the paragraph to compress first.
 - Author-date style is used because that is the journal's convention; if the

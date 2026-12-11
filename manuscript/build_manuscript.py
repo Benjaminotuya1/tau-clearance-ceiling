@@ -310,8 +310,8 @@ para("Tau-clearing molecules are judged by potency: how large a clearance multip
      "2.4% per year (0.041 SUVR/yr); among amyloid-negative participants it was 0.18% per year. Because "
      "net growth g is small relative to turnover k0, accumulation stops at a multiplier of 1 + g/k0, "
      "which is 1.0002 to 1.0019 for tau half-lives of 2 to 20 days. A three-fold degrader exceeds that "
-     "requirement by two to four orders of magnitude, and the corresponding coverage (0.01\u20130.10% of "
-     "neurons) and dosing intervals (3,000 to 31,000 days) are equally slack. Potency would bind only if "
+     "requirement by two to four orders of magnitude, and the coverage needed (0.01\u20130.10% of neurons) "
+     "is equally slack. Potency would bind only if "
      "the turnover half-life of tau exceeded 57 years to halt accumulation, or 8.3 years to remove a "
      "quarter of the pool within two years. The binding constraint is reachability: turnover cannot "
      "access filamentous aggregates, so a perfect degrader of the soluble pool lowers the PET signal by "
@@ -414,16 +414,13 @@ para("Fractional turnover and half-life are related by k0 = ln2/h, with h in yea
      "remove a quarter of the pool within two years, and the two crossover half-lives at which a three-fold "
      "degrader only just satisfies each requirement.")
 
-para("Two design quantities follow from the same inequality and were the quantities analysed in an earlier "
-     "version of this model. If a molecule multiplies clearance by P within a cell and reaches a fraction "
-     "\u03c6 of cells, the tissue-level multiplier is")
+para("One design quantity follows from the same inequality. If a molecule multiplies clearance by P inside "
+     "a cell and reaches a fraction \u03c6 of cells, the tissue-level multiplier is")
 equation("m = 1 + \u03c6(P \u2212 1)")
-para("and if the molecule is active for a window W within a dosing interval I, the time-averaged multiplier "
-     "is")
-equation("m* = 1 + (W/I)(P \u2212 1)")
-para("Both are reported because both tell the same story: once the required multiplier is of order 1.001, "
-     "the coverage and the interval needed to deliver it (m*) are far outside anything a delivery system has to "
-     "solve. We take W = 72 h and P = 3, 5 and 10, which bracket the per-cell potency of current degraders.")
+para("so the coverage required to deliver a given m is \u03c6 = (m \u2212 1)/(P \u2212 1). Table 1 reports "
+     "this coverage for P = 3; at P = 10 it falls by a factor of about four. Dosing schedules are not modelled "
+     "here, because the coverage required is small enough that scheduling is not the question the arithmetic "
+     "poses.")
 
 h2("2.2. Reachability and the observable ceiling")
 para("The PET signal is the sum of a turnable pool and an aggregated pool, B = T + A. Turnover acts on T "
@@ -507,13 +504,11 @@ para("Table 1 gives the multiplier required to halt tau accumulation and to remo
      "three-fold degrader exceeds the first requirement by a factor of about 1,000 to 10,000 in the excess "
      "over unity, and the second by 150 to 1,500.")
 
-para("The same inequality, read as a design specification, gives coverage and schedule. To reach the "
-     "required tissue multiplier with a compound that multiplies clearance three-fold inside a cell, "
-     "0.010% to 0.096% of neurons need to be reached; with a ten-fold compound, 0.002% to 0.021%. The "
-     "permitted dosing interval at a 72-hour active window runs from 3,130 to 31,300 days at three-fold "
-     "potency, and lengthens further at higher potency. These are not demanding specifications. The "
-     "inequality is satisfied by any molecule that reaches a few thousandths of the tissue and is dosed "
-     "occasionally; it is not satisfied by the absence of a molecule.")
+para("Read as a design specification, the inequality asks how much tissue a compound must reach, not how "
+     "strongly it must bind. A compound that multiplies clearance three-fold inside the cell it enters "
+     "needs to reach 0.005% to 0.096% of neurons, depending on turnover; a ten-fold compound, 0.002% to "
+     "0.021%. These are not demanding specifications: the requirement is met by any molecule that reaches "
+     "a few ten-thousandths of the tissue, and it is not met by the absence of a molecule.")
 
 para("The conclusion survives a wide range of turnover assumptions, and the crossing point is worth stating "
      "explicitly because it is what a critic will ask for. At a one-year half-life, which is slow for a "
@@ -524,26 +519,23 @@ para("The conclusion survives a wide range of turnover assumptions, and the cros
      "than the amyloid plaque itself, whose residence time is measured in decades, would make potency the "
      "binding constraint.")
 
-caption("Table 1. The turnover inequality evaluated across half-lives. Coverage and interval are computed "
-        "for a compound with three-fold per-cell potency, a 72-h active window, and a required tissue "
-        "multiplier equal to that needed to halt accumulation.")
+caption("Table 1. The turnover inequality evaluated across half-lives. Coverage is computed for a "
+        "compound with three-fold per-cell potency and a required tissue multiplier equal to that needed to "
+        "halt accumulation.")
 rows1 = []
 for gd in J["crossover"]["grid"]:
     hl = gd["half_life_d"]
     lab = ("%g d" % hl) if hl < 365 else ("%g yr" % round(hl / 365.25))
     m = gd["m_stop"]
     phi = (m - 1) / 2.0
-    years = (72.0 * 2.0 / (m - 1.0)) / 365.25
     cov = "not achievable" if phi > 1 else ("%.3f" % (100 * phi) if phi < 0.1 else "%.1f" % (100 * phi))
-    iv = ("%.0f" % years) if years >= 10 else ("%.2f" % years)
-    rows1.append([lab, "%.3f" % gd["k0_per_yr"], "%.4f" % m, "%.4f" % gd["m_reduce25pct_2yr"], cov, iv])
+    rows1.append([lab, "%.3f" % gd["k0_per_yr"], "%.4f" % m, "%.4f" % gd["m_reduce25pct_2yr"], cov])
 make_table(["Half-life", "k0 (per yr)", "m to halt", "m for 25% in 2 yr",
-            "Coverage at 3\u00d7 (%)", "Interval (yr)"],
-           rows1, [2.2, 2.2, 2.6, 3.2, 3.2, 2.6])
+            "Coverage at 3\u00d7 (%)"],
+           rows1, [2.2, 2.6, 3.0, 3.6, 3.6])
 legend("m, clearance multiplier; k0, fractional turnover rate; coverage, fraction of neurons that must "
-       "be reached by a three-fold compound to deliver the tissue multiplier (\u2018not achievable\u2019 where "
-       "the requirement exceeds three-fold potency); interval, permitted dosing interval in years at a 72-h "
-       "active window.")
+       "receive the compound to deliver the required tissue multiplier at three-fold potency "
+       "(\u2018not achievable\u2019 where the requirement exceeds three-fold potency).")
 
 h2("3.2. Measured accumulation: 2.4% per year, and flat without amyloid")
 para("Among 166 amyloid-positive participants the tau signal rose by 0.0414 SUVR per year (median slope "
