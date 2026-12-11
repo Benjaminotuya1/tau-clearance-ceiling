@@ -2,7 +2,9 @@
 
 Reproducible arithmetic and analysis behind the manuscript *Potency is not the
 binding constraint: a kinetic calibration of what tau-clearing modalities can and
-cannot achieve* (Otuya, 2026; submitted to the *Journal of Theoretical Biology*).
+cannot achieve* (Otuya, 2026; submitted to the *Bulletin of Mathematical Biology*,
+Springer. An earlier version of the same work was prepared for the *Journal of
+Theoretical Biology*; the analysis underneath both is identical.)
 
 The repository contains no participant-level data. ADNI data are available to
 qualified investigators from the LONI Image and Data Archive under its data-use
@@ -42,29 +44,29 @@ split-window (n = 228)       amyloid+: scan-1 level -> later slope r = 0.05 (p =
 ## Files
 
 ```
-analysis/tau_kinetics_v4.py     inequality, crossover grid, ceiling calibration, bootstrap, power
-analysis/make_figures.py        Figures 1-3
-analysis/build_references.py    Crossref/PubMed resolution of all 45 references
-analysis/build_manuscript.py    manuscript body, three tables, embedded figures, reference list
-analysis/build_frontmatter.py   title page and cover letter
-analysis/build_package_docs.py  Word checklist, suggested reviewers, reference audit table
-analysis/build_manuscript_bmb.py  Springer-format manuscript (Bull. Math. Biol.): 247-word abstract,
-                                author-date citations without commas, basic-style reference list
-analysis/build_frontmatter_bmb.py  title page and cover letter for the Bulletin
-analysis/build_package_bmb.py   assembles manuscript/Submission_Package_BMB
-analysis/build_supplementary.py Tables S1-S5, Notes S1-S3
-analysis/v5_split_window.py    split-window test (level at scan 1 vs slope over later scans)
+analysis/tau_kinetics_v4.py        inequality, crossover grid, ceiling calibration, bootstrap, power
+analysis/make_figures.py           Figures 1-3
+analysis/build_references.py       Crossref/PubMed resolution of all 45 references
+analysis/build_package_docs.py     Word checklist, suggested reviewers, reference audit table
+analysis/build_package_bmb.py      assembles manuscript/Submission_Package_BMB
+analysis/v5_split_window.py        split-window test (level at scan 1 vs slope over later scans)
+manuscript/build_manuscript.py     JTB body, three tables, embedded figures, reference list
+manuscript/build_manuscript_bmb.py Springer body: 247-word abstract, author-date citations
+                                   without commas, basic-style reference list, figures after references
+manuscript/build_frontmatter.py    JTB title page and cover letter
+manuscript/build_frontmatter_bmb.py Bulletin title page and cover letter
+manuscript/build_supplementary.py  Tables S1-S5, Notes S1-S3
 results/v4_robustness.json      every number quoted in the text
 results/v4_tables.csv           Tables 1-3 in machine-readable form
 results/v5_out_of_sample.json   split-window regressions (aggregate; participant-level table not distributed)
 results/references.json         the 45 verified references, field by field
 figures/                        Figures 1-3 (300 dpi PNG)
-manuscript/                     manuscript (JTB), Manuscript_BMB.docx + Title_Page_BMB.docx +
-                                Cover_Letter_BMB.docx (Springer version), supplementary file,
-                                title page, cover letter (.docx),
+manuscript/                     Manuscript_BMB.docx (submitted), Manuscript_JTB.docx (earlier
+                                version), title pages, cover letters, supplementary file,
                                 Reference_Audit.csv (DOI, volume, pages, match score per entry),
                                 Submission_Package/ (Word-only JTB package: 00-07, figures),
-                                Submission_Package_BMB/ (Word-only Springer package: 00-07, figures),
+                                Submission_Package_BMB/ (Word-only Springer package: 00-07,
+                                figures, Abstract_BMB.docx, Review_PDF_Manuscript_BMB.pdf),
                                 PDF_exports/ (proofs of the same Word files, not part of the package)
 ```
 
@@ -72,14 +74,21 @@ manuscript/                     manuscript (JTB), Manuscript_BMB.docx + Title_Pa
 
 ```
 pip install -r requirements.txt
-python analysis/tau_kinetics_v4.py      # writes results/v4_robustness.json, v4_tables.csv
-python analysis/make_figures.py         # writes figures/Fig1-3
-python analysis/build_references.py     # needs network; writes results/references.json
-python analysis/build_manuscript.py     # writes manuscript/Manuscript_JTB.docx
-python analysis/build_supplementary.py  # writes manuscript/Supplementary_Material_JTB.docx
-python analysis/v5_split_window.py      # needs ADNI access; writes results/v5_out_of_sample.json
-python analysis/build_frontmatter.py    # writes title page and cover letter
+python analysis/tau_kinetics_v4.py           # writes results/v4_robustness.json, v4_tables.csv
+python analysis/make_figures.py              # writes figures/Fig1-3
+python analysis/build_references.py          # needs network; writes results/references.json
+python manuscript/build_manuscript_bmb.py    # writes manuscript/Manuscript_BMB.docx
+python manuscript/build_supplementary.py     # writes manuscript/Supplementary_Material_JTB.docx
+python analysis/v5_split_window.py           # needs ADNI access; writes results/v5_out_of_sample.json
+python manuscript/build_frontmatter_bmb.py   # writes Bulletin title page and cover letter
+python analysis/build_package_bmb.py         # assembles manuscript/Submission_Package_BMB
+python manuscript/build_manuscript.py        # optional: the earlier JTB version
+python manuscript/build_frontmatter.py       # optional: the earlier JTB title page and cover letter
 ```
+
+The Word files are built with python-docx and contain no macros, no tracked
+changes and no external links other than the DOIs in the reference list, so they
+open cleanly in Word, LibreOffice and the Editorial Manager PDF builder.
 
 Only two steps are stochastic: the bootstrap (B = 4000, seed 20261211) and the
 power grid (closed form, no sampling). Both are seeded and deterministic on

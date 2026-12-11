@@ -832,10 +832,12 @@ for label, text in [
                         "from all participants; no additional ethics approval was required for this analysis."),
     ("Consent to Participate", "Not applicable; secondary analysis of de-identified data."),
     ("Consent for Publication", "Not applicable."),
-    ("Data Availability", "The derived participant-level table and all code are available at "
-                          "https://github.com/Benjaminotuya1/tau-clearance-ceiling. Raw ADNI data are "
-                          "available to qualified investigators on application to the LONI Image and Data "
-                          "Archive (https://adni.loni.usc.edu) under the ADNI data-use agreement."),
+        ("Data Availability", "The analysis code, the summary result files and the figure scripts are available at "
+                          "https://github.com/Benjaminotuya1/tau-clearance-ceiling. Participant-level derived "
+                          "tables are not redistributed under the ADNI data-use agreement; the deposited "
+                          "script regenerates them from ADNIMERGE2 for any holder of that agreement. Raw ADNI "
+                          "data are available to qualified investigators on application to the LONI Image and "
+                          "Data Archive (https://adni.loni.usc.edu)."),
     ("Code Availability", "The analysis scripts and the figure script are archived with the manuscript and "
                           "are seeded so that every number and figure can be regenerated."),
     ("Author Contributions", "Benjamin Goodluck Otuya: conceptualisation, formal analysis, methodology, "

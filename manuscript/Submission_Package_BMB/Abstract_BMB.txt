@@ -1,0 +1,11 @@
+Abstract — Bulletin of Mathematical Biology
+
+Potency is not the binding constraint: a kinetic calibration of what tau-clearing modalities can and cannot achieve
+
+Benjamin Goodluck Otuya, Department of Biomedical Engineering, Ahmadu Bello University, Zaria, Kaduna State, Nigeria; otuyabenjamin2000@gmail.com; ORCID 0009-0005-9583-6728
+
+Abstract
+
+Tau-clearing molecules are judged by potency, the clearance multiplier a compound achieves in vitro. We ask what multiplier turnover arithmetic requires, using tau accumulation measured in vivo. Among 166 amyloid-positive participants of the Alzheimer's Disease Neuroimaging Initiative with repeated tau PET, net accumulation was 2.4% per year (0.041 SUVR/yr); among amyloid-negative participants, 0.18%. Because net growth g is small relative to turnover k0, accumulation stops at a multiplier of 1 + g/k0, between 1.0002 and 1.0019 for half-lives of 2 to 20 days; a three-fold degrader exceeds it by two to four orders of magnitude, and coverage needed, 0.01–0.10% of neurons, is equally slack. Potency would bind only above a half-life of 57 years, or 8.3 years to remove a quarter of the pool in two years. What binds is reachability: turnover cannot access filaments, so a perfect degrader of soluble tau lowers PET by a fraction f and no more. Baseline tau level predicted CDR-SB decline (1.47 points/yr per SUVR; 0.222 of R2 over amyloid alone; F = 56.8), the accumulation rate did not (0.012 of R2; F = 2.3), and level at one scan did not predict later slope in the same person (r = 0.05). At f = 0.2, clearance buys 4.6 months over 18 months (95% CI 3.2–6.5). Trial size is not the obstacle: 32 to 286 per arm detect a rate difference, 15 to 22 a level difference. The design question is which pool a molecule reaches, not how strong it is.
+
+Keywords: tau; targeted protein degradation; clearance kinetics; Alzheimer's disease; tau PET; mathematical model
