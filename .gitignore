@@ -1,0 +1,8 @@
+# participant-level derived data are not redistributed (ADNI Data Use Agreement)
+results/tau_cdrsb_join.csv
+results/tau_pet_slopes.csv
+*.rda
+*.RData
+Thumbs.db
+desktop.ini
+~$*

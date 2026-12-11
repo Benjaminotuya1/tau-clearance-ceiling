@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use these computations, please cite the manuscript below."
+title: "Potency is not the binding constraint: a kinetic calibration of what tau-clearing modalities can and cannot achieve"
+authors:
+  - family-names: Otuya
+    given-names: Benjamin Goodluck
+    orcid: "https://orcid.org/0009-0005-9583-6728"
+    affiliation: "Department of Biomedical Engineering, Ahmadu Bello University, Zaria, Nigeria"
+year: 2026
+type: software
+repository-code: "https://github.com/Benjaminotuya1/tau-clearance-ceiling"
+keywords:
+  - tau protein
+  - protein turnover
+  - amyloid-beta
+  - Alzheimer disease
+  - kinetic modelling
+  - clinical trial design
+license: MIT

@@ -1,0 +1,35 @@
+block,item,value,note
+cohort,n,442,amyloid-positive with tau PET and CDR-SB slopes
+cohort,g_median,0.02427,"fractional tau accumulation per year, median slope over mean baseline"
+cohort,g_mean,0.02899,mean slope over mean baseline
+cohort,g_negative,0.00173,amyloid-negative participants
+model,beta_CL_level,0.00354,t=1.81
+model,beta_tau_level,1.4694,t=7.53
+model,beta_CL_rate,0.0102,t=5.09
+model,beta_tau_rate,1.2037,t=1.52
+inequality,t_half_2d_stop,1.00019,required multiplier m > 1 + g/k0; reduce 25% in 2 yr: m>1.0013; slack vs 3x: 3x
+inequality,t_half_5d_stop,1.00048,required multiplier m > 1 + g/k0; reduce 25% in 2 yr: m>1.0033; slack vs 3x: 3x
+inequality,t_half_10d_stop,1.00096,required multiplier m > 1 + g/k0; reduce 25% in 2 yr: m>1.0066; slack vs 3x: 3x
+inequality,t_half_20d_stop,1.00192,required multiplier m > 1 + g/k0; reduce 25% in 2 yr: m>1.0133; slack vs 3x: 3x
+design,t_half_2d_P3,phi 0.00959%,max interval 31299 d
+design,t_half_2d_P5,phi 0.00479%,max interval 62597 d
+design,t_half_2d_P10,phi 0.00213%,max interval 140844 d
+design,t_half_5d_P3,phi 0.02396%,max interval 12519 d
+design,t_half_5d_P5,phi 0.01198%,max interval 25039 d
+design,t_half_5d_P10,phi 0.00533%,max interval 56338 d
+design,t_half_10d_P3,phi 0.04793%,max interval 6260 d
+design,t_half_10d_P5,phi 0.02396%,max interval 12519 d
+design,t_half_10d_P10,phi 0.01065%,max interval 28169 d
+design,t_half_20d_P3,phi 0.09585%,max interval 3130 d
+design,t_half_20d_P5,phi 0.04793%,max interval 6260 d
+design,t_half_20d_P10,phi 0.02130%,max interval 14084 d
+ceiling,turnable_0.1,2.28,"delta SUVR 0.143, points/18mo 0.315"
+ceiling,turnable_0.2,4.55,"delta SUVR 0.286, points/18mo 0.630"
+ceiling,turnable_0.3,6.83,"delta SUVR 0.429, points/18mo 0.945"
+ceiling,turnable_0.4,9.11,"delta SUVR 0.572, points/18mo 1.260"
+ceiling,turnable_0.6,13.66,"delta SUVR 0.857, points/18mo 1.890"
+ceiling,turnable_0.8,18.21,"delta SUVR 1.143, points/18mo 2.520"
+power,delta_0.0200,286,with 20% dropout 357
+power,delta_0.0300,127,with 20% dropout 159
+power,delta_0.0414,67,with 20% dropout 84
+power,delta_0.0600,32,with 20% dropout 40

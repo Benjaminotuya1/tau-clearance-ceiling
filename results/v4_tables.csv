@@ -1,0 +1,24 @@
+table,row,value,unit,note
+T1,t1/2 1 d,1.0001,x,shrink 25%/2yr: 1.0007
+T1,t1/2 2 d,1.00019,x,shrink 25%/2yr: 1.0013
+T1,t1/2 5 d,1.00048,x,shrink 25%/2yr: 1.0033
+T1,t1/2 10 d,1.00096,x,shrink 25%/2yr: 1.0066
+T1,t1/2 20 d,1.00192,x,shrink 25%/2yr: 1.0133
+T1,t1/2 60 d,1.00575,x,shrink 25%/2yr: 1.0398
+T1,t1/2 365 d,1.03499,x,shrink 25%/2yr: 1.2424
+T1,t1/2 1825 d,1.17493,x,shrink 25%/2yr: 2.2118
+T1,t1/2 7305 d,1.70019,x,shrink 25%/2yr: 5.8506
+T1,t1/2 18262 d,2.75042,x,shrink 25%/2yr: 13.1261
+T1,t1/2 36525 d,4.50094,x,shrink 25%/2yr: 25.2528
+T2,f=0.05,1.14,months/18mo,95% CI 0.81-1.62; slow drift 1.46; fast drift 0.79
+T2,f=0.10,2.28,months/18mo,95% CI 1.61-3.24; slow drift 2.93; fast drift 1.57
+T2,f=0.15,3.42,months/18mo,95% CI 2.42-4.86; slow drift 4.39; fast drift 2.36
+T2,f=0.20,4.55,months/18mo,95% CI 3.23-6.48; slow drift 5.86; fast drift 3.15
+T2,f=0.30,6.83,months/18mo,95% CI 4.84-9.73; slow drift 8.79; fast drift 4.72
+T2,f=0.40,9.11,months/18mo,95% CI 6.46-12.97; slow drift 11.72; fast drift 6.30
+T2,f=0.50,11.38,months/18mo,95% CI 8.07-16.21; slow drift 14.65; fast drift 7.87
+T3,delta 0.0200,286,per arm,with dropout 358
+T3,delta 0.0300,127,per arm,with dropout 159
+T3,delta 0.0414,67,per arm,with dropout 84
+T3,delta 0.0600,32,per arm,with dropout 40
+T3,delta 0.0800,18,per arm,with dropout 23

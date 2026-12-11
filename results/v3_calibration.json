@@ -1,0 +1,234 @@
+{
+  "cohort": {
+    "n_with_both_slopes": 442,
+    "n_amyloid_positive": 166,
+    "n_amyloid_negative": 276,
+    "tau0_mean_positive": 1.428957831325301,
+    "g_median_per_yr": 0.02426667643649207,
+    "g_mean_per_yr": 0.0289865126006258,
+    "g_negative_per_yr": 0.0017338052586073772
+  },
+  "models": {
+    "cdrsb_slope_on_CL_and_tau_level": {
+      "beta_CL": 0.003543116480229767,
+      "t_CL": 1.8092101523365227,
+      "beta_tau_level": 1.4693797408443618,
+      "t_tau_level": 7.534906991342064,
+      "R2": 0.36149446514051375,
+      "n": 166
+    },
+    "cdrsb_slope_on_CL_and_tau_rate": {
+      "beta_CL": 0.010203375774458873,
+      "t_CL": 5.087342099732183,
+      "beta_tau_rate": 1.2036772387410626,
+      "t_tau_rate": 1.520300526519414,
+      "R2": 0.15113226064067464,
+      "n": 166
+    },
+    "tau_rate_on_CL": {
+      "beta_CL": 0.00012419526306274058,
+      "t_CL": 0.628604067357877,
+      "R2": 0.0024036176866988335,
+      "n": 166
+    }
+  },
+  "inequality": [
+    {
+      "half_life_d": 2,
+      "k0_per_yr": 126.58600384976,
+      "m_stop_median_g": 1.0001917011020056,
+      "m_stop_mean_g": 1.0002289867103715,
+      "m_reduce25pct_2yr": 1.0013280118460957,
+      "slack_vs_3x": 2.996021248291115
+    },
+    {
+      "half_life_d": 5,
+      "k0_per_yr": 50.634401539904005,
+      "m_stop_median_g": 1.0004792527550141,
+      "m_stop_mean_g": 1.0005724667759286,
+      "m_reduce25pct_2yr": 1.003320029615239,
+      "slack_vs_3x": 2.9900728695214664
+    },
+    {
+      "half_life_d": 10,
+      "k0_per_yr": 25.317200769952002,
+      "m_stop_median_g": 1.0009585055100283,
+      "m_stop_mean_g": 1.0011449335518574,
+      "m_reduce25pct_2yr": 1.0066400592304778,
+      "slack_vs_3x": 2.980211220973402
+    },
+    {
+      "half_life_d": 20,
+      "k0_per_yr": 12.658600384976001,
+      "m_stop_median_g": 1.0019170110200566,
+      "m_stop_mean_g": 1.0022898671037146,
+      "m_reduce25pct_2yr": 1.013280118460956,
+      "slack_vs_3x": 2.960681795036717
+    }
+  ],
+  "design": [
+    {
+      "half_life_d": 2,
+      "P": 3.0,
+      "phi_required": 9.585055100280737e-05,
+      "phi_required_pct": 0.009585055100280737,
+      "max_interval_h": 751169.3907517672,
+      "max_interval_d": 31298.724614656967
+    },
+    {
+      "half_life_d": 2,
+      "P": 5.0,
+      "phi_required": 4.7925275501403686e-05,
+      "phi_required_pct": 0.004792527550140369,
+      "max_interval_h": 1502338.7815035344,
+      "max_interval_d": 62597.449229313934
+    },
+    {
+      "half_life_d": 2,
+      "P": 10.0,
+      "phi_required": 2.1300122445068305e-05,
+      "phi_required_pct": 0.0021300122445068307,
+      "max_interval_h": 3380262.2583829523,
+      "max_interval_d": 140844.26076595634
+    },
+    {
+      "half_life_d": 5,
+      "P": 3.0,
+      "phi_required": 0.00023962637750707394,
+      "phi_required_pct": 0.023962637750707394,
+      "max_interval_h": 300467.75630063727,
+      "max_interval_d": 12519.489845859885
+    },
+    {
+      "half_life_d": 5,
+      "P": 5.0,
+      "phi_required": 0.00011981318875353697,
+      "phi_required_pct": 0.011981318875353697,
+      "max_interval_h": 600935.5126012745,
+      "max_interval_d": 25038.97969171977
+    },
+    {
+      "half_life_d": 5,
+      "P": 10.0,
+      "phi_required": 5.32503061126831e-05,
+      "phi_required_pct": 0.00532503061126831,
+      "max_interval_h": 1352104.9033528678,
+      "max_interval_d": 56337.704306369495
+    },
+    {
+      "half_life_d": 10,
+      "P": 3.0,
+      "phi_required": 0.0004792527550141479,
+      "phi_required_pct": 0.04792527550141479,
+      "max_interval_h": 150233.87815031863,
+      "max_interval_d": 6259.744922929943
+    },
+    {
+      "half_life_d": 10,
+      "P": 5.0,
+      "phi_required": 0.00023962637750707394,
+      "phi_required_pct": 0.023962637750707394,
+      "max_interval_h": 300467.75630063727,
+      "max_interval_d": 12519.489845859885
+    },
+    {
+      "half_life_d": 10,
+      "P": 10.0,
+      "phi_required": 0.0001065006122253662,
+      "phi_required_pct": 0.01065006122253662,
+      "max_interval_h": 676052.4516764339,
+      "max_interval_d": 28168.852153184747
+    },
+    {
+      "half_life_d": 20,
+      "P": 3.0,
+      "phi_required": 0.0009585055100282958,
+      "phi_required_pct": 0.09585055100282958,
+      "max_interval_h": 75116.93907515932,
+      "max_interval_d": 3129.8724614649714
+    },
+    {
+      "half_life_d": 20,
+      "P": 5.0,
+      "phi_required": 0.0004792527550141479,
+      "phi_required_pct": 0.04792527550141479,
+      "max_interval_h": 150233.87815031863,
+      "max_interval_d": 6259.744922929943
+    },
+    {
+      "half_life_d": 20,
+      "P": 10.0,
+      "phi_required": 0.0002130012244507324,
+      "phi_required_pct": 0.02130012244507324,
+      "max_interval_h": 338026.22583821695,
+      "max_interval_d": 14084.426076592374
+    }
+  ],
+  "turnable_ceiling": [
+    {
+      "turnable_fraction": 0.1,
+      "delta_suvr": 0.14289578313253012,
+      "delta_cdrsb_per_yr": 0.2099681687870292,
+      "points_18mo": 0.3149522531805438,
+      "months_18mo": 2.276763276003931
+    },
+    {
+      "turnable_fraction": 0.2,
+      "delta_suvr": 0.28579156626506025,
+      "delta_cdrsb_per_yr": 0.4199363375740584,
+      "points_18mo": 0.6299045063610876,
+      "months_18mo": 4.553526552007862
+    },
+    {
+      "turnable_fraction": 0.3,
+      "delta_suvr": 0.4286873493975903,
+      "delta_cdrsb_per_yr": 0.6299045063610876,
+      "points_18mo": 0.9448567595416315,
+      "months_18mo": 6.830289828011795
+    },
+    {
+      "turnable_fraction": 0.4,
+      "delta_suvr": 0.5715831325301205,
+      "delta_cdrsb_per_yr": 0.8398726751481168,
+      "points_18mo": 1.2598090127221753,
+      "months_18mo": 9.107053104015725
+    },
+    {
+      "turnable_fraction": 0.6,
+      "delta_suvr": 0.8573746987951806,
+      "delta_cdrsb_per_yr": 1.2598090127221753,
+      "points_18mo": 1.889713519083263,
+      "months_18mo": 13.66057965602359
+    },
+    {
+      "turnable_fraction": 0.8,
+      "delta_suvr": 1.143166265060241,
+      "delta_cdrsb_per_yr": 1.6797453502962336,
+      "points_18mo": 2.5196180254443505,
+      "months_18mo": 18.21410620803145
+    }
+  ],
+  "power": [
+    {
+      "delta_suvr_per_yr": 0.02,
+      "n_per_arm": 286,
+      "n_with_20pct_dropout": 357
+    },
+    {
+      "delta_suvr_per_yr": 0.03,
+      "n_per_arm": 127,
+      "n_with_20pct_dropout": 159
+    },
+    {
+      "delta_suvr_per_yr": 0.0414,
+      "n_per_arm": 67,
+      "n_with_20pct_dropout": 84
+    },
+    {
+      "delta_suvr_per_yr": 0.06,
+      "n_per_arm": 32,
+      "n_with_20pct_dropout": 40
+    }
+  ],
+  "sd_tau_slope": 0.08529066066985376
+}

@@ -1,0 +1,99 @@
+# tau-clearance-ceiling
+
+Reproducible arithmetic and analysis behind the manuscript *Potency is not the
+binding constraint: a kinetic calibration of what tau-clearing modalities can and
+cannot achieve* (Otuya, 2026; submitted to the *Journal of Theoretical Biology*).
+
+The repository contains no participant-level data. ADNI data are available to
+qualified investigators from the LONI Image and Data Archive under its data-use
+agreement and are **not** redistributed here. `analysis/tau_kinetics_v4.py`
+reproduces every ADNI-derived number from the public ADNIMERGE2 tables once the
+analyst has access.
+
+## The argument in one paragraph
+
+A tau-clearing modality removes protein from a pool that physiological clearance
+is already emptying and that aggregation is refilling. The observable
+consequence - the change in tau PET - is therefore bounded by the fraction of the
+pool the modality can actually reach, not by its binding affinity. Measured
+against a cohort with serial tau PET, the measured rate of accumulation agrees
+with the algebra, and the quantity that carries cognitive signal turns out to be
+the tau *level*, not its *rate*.
+
+## The numbers
+
+```
+physiological k0             median 0.0243 per year (2.43% of the pool per year)
+measured accumulation        0.0414 SUVR/yr (0.0316 median); amyloid-negative 0.0018/yr
+crossover, m = 3x            half-life > 57.1 yr to merely halt growth
+                             half-life > 8.25 yr for 25% reduction in 2 yr
+required multiplier          m stays 1.0007-25.3 across half-lives of 1 d to 100 yr
+level vs rate (n = 442)      dR2 0.222 (partial F 56.8) vs 0.012 (F 2.3)
+within person                dtau vs dCDR-SB r = 0.209 (0.058-0.350); rate r = 0.128 (-0.025-0.275)
+months bought (f = 0.2)      4.55 months over 18 mo (95% CI 3.23-6.48)
+power, rate endpoint         286/127/67/32/18 per arm at 0.02/0.03/0.0414/0.06/0.08
+power, level endpoint        15-22 per arm for a 20-25% reduction
+```
+
+## Files
+
+```
+analysis/tau_kinetics_v4.py     inequality, crossover grid, ceiling calibration, bootstrap, power
+analysis/make_figures.py        Figures 1-3
+analysis/build_references.py    Crossref/PubMed resolution of all 45 references
+analysis/build_manuscript.py    manuscript body, three tables, embedded figures, reference list
+analysis/build_frontmatter.py   title page and cover letter
+analysis/build_supplementary.py Tables S1-S4, Notes S1-S3
+results/v4_robustness.json      every number quoted in the text
+results/v4_tables.csv           Tables 1-3 in machine-readable form
+results/references.json         the 45 verified references, field by field
+figures/                        Figures 1-3 (300 dpi PNG)
+manuscript/                     manuscript, supplementary file, title page, cover letter,
+                                Reference_Audit.csv (DOI, volume, pages, match score per entry)
+```
+
+## Reproduce
+
+```
+pip install -r requirements.txt
+python analysis/tau_kinetics_v4.py      # writes results/v4_robustness.json, v4_tables.csv
+python analysis/make_figures.py         # writes figures/Fig1-3
+python analysis/build_references.py     # needs network; writes results/references.json
+python analysis/build_manuscript.py     # writes manuscript/Manuscript_JTB.docx
+python analysis/build_supplementary.py  # writes manuscript/Supplementary_Material_JTB.docx
+python analysis/build_frontmatter.py    # writes title page and cover letter
+```
+
+Only two steps are stochastic: the bootstrap (B = 4000, seed 20261211) and the
+power grid (closed form, no sampling). Both are seeded and deterministic on
+rerun.
+
+## What is not claimed here
+
+The paper does not predict trial outcomes, does not assert that any specific
+modality will fail, and does not estimate a treatment effect. The months-bought
+quantity is an association-based upper bound derived from a cross-sectional
+CDR-SB-per-SUVR coefficient, reported with a bootstrap interval and with slow and
+fast drift variants.
+
+The work that precedes this and is cited rather than claimed includes:
+
+- Weickenmeier J, Jucker M, Goriely A, Kuhl E. A physics-based model explains the
+  prion-like features of neurodegeneration. J. Mech. Phys. Solids. 2019;124:264-281.
+- Schafer A, Peirlinck M, Linka K, Kuhl E. Bayesian physics-based modeling of tau
+  propagation. Front. Physiol. 2021;12:702975.
+- Jack CR, et al. Longitudinal tau PET in ageing and Alzheimer's disease. Brain.
+  2018;141(5):1517-1528.
+- Hanseeuw BJ, et al. Association of amyloid and tau with cognition in preclinical
+  Alzheimer disease. JAMA Neurol. 2019;76(8):915-924.
+- Lu M, et al. Posttreatment amyloid levels and clinical outcomes following
+  donanemab. JAMA Neurol. 2025;82(12):1251-1256.
+
+What this repository adds: the clearance-side inequality stated as a falsifiable
+bound, its calibration against measured accumulation, the level-versus-rate
+dissociation with a within-person check, and the conversion of both into sample
+sizes.
+
+## License
+
+MIT. Cite the manuscript if you use the computations.

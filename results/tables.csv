@@ -1,0 +1,32 @@
+table,quantity,value,note
+A,R0=1.2,m>1.20,pool reduction 16.7%
+A,R0=1.4,m>1.40,pool reduction 28.6%
+A,R0=1.6,m>1.60,pool reduction 37.5%
+A,R0=2.0,m>2.00,pool reduction 50.0%
+A,R0=3.0,m>3.00,pool reduction 66.7%
+B,"R0=1.4, P=3x",phi=20.0%,
+B,"R0=1.4, P=9x",phi=5.0%,
+B,"R0=1.6, P=3x",phi=30.0%,
+B,"R0=1.6, P=9x",phi=7.5%,
+B,"R0=2.0, P=3x",phi=50.0%,
+B,"R0=2.0, P=9x",phi=12.5%,
+C,"R0=1.4, P=4x",I<=22.5 d,
+C,"R0=1.4, P=10x",I<=67.5 d,
+C,"R0=1.6, P=4x",I<=15.0 d,
+C,"R0=1.6, P=10x",I<=45.0 d,
+C,"R0=2.0, P=4x",I<=9.0 d,
+C,"R0=2.0, P=10x",I<=27.0 d,
+D,clearance x4,1.08 t1/2,4.32 t1/2 for synthesis halving
+D,tau t1/2 2 d,2.2 / 8.6 d,
+D,tau t1/2 5 d,5.4 / 21.6 d,
+D,tau t1/2 10 d,10.8 / 43.2 d,
+D,tau t1/2 20 d,21.6 / 86.4 d,
+E,"tau share 0.4, R0 1.4",+0.9 mo,total 0.68 pts/yr
+E,"tau share 0.4, R0 2.0",+1.6 mo,total 0.77 pts/yr
+E,"tau share 0.6, R0 1.4",+1.4 mo,total 0.74 pts/yr
+E,"tau share 0.6, R0 2.0",+2.4 mo,total 0.88 pts/yr
+E,"tau share 0.8, R0 1.4",+1.8 mo,total 0.80 pts/yr
+E,"tau share 0.8, R0 2.0",+3.2 mo,total 0.99 pts/yr
+F,"delta 0.55, sd 1.2",n=75/arm,with 20% dropout 94
+F,"delta 0.35, sd 1.2",n=185/arm,with 20% dropout 231
+F,"delta 0.35, sd 1.6",n=328/arm,with 20% dropout 410
