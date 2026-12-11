@@ -47,6 +47,7 @@ analysis/make_figures.py        Figures 1-3
 analysis/build_references.py    Crossref/PubMed resolution of all 45 references
 analysis/build_manuscript.py    manuscript body, three tables, embedded figures, reference list
 analysis/build_frontmatter.py   title page and cover letter
+analysis/build_package_docs.py  Word checklist, suggested reviewers, reference audit table
 analysis/build_supplementary.py Tables S1-S5, Notes S1-S3
 analysis/v5_split_window.py    split-window test (level at scan 1 vs slope over later scans)
 results/v4_robustness.json      every number quoted in the text
@@ -54,8 +55,10 @@ results/v4_tables.csv           Tables 1-3 in machine-readable form
 results/v5_out_of_sample.json   split-window regressions (aggregate; participant-level table not distributed)
 results/references.json         the 45 verified references, field by field
 figures/                        Figures 1-3 (300 dpi PNG)
-manuscript/                     manuscript, supplementary file, title page, cover letter,
-                                Reference_Audit.csv (DOI, volume, pages, match score per entry)
+manuscript/                     manuscript, supplementary file, title page, cover letter (.docx),
+                                Reference_Audit.csv (DOI, volume, pages, match score per entry),
+                                Submission_Package/ (Word-only package: 00-07, figures at 300 dpi),
+                                PDF_exports/ (proofs of the same Word files, not part of the package)
 ```
 
 ## Reproduce
