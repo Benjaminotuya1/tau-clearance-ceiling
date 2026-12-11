@@ -8,9 +8,20 @@ Theoretical Biology*; the analysis underneath both is identical.)
 
 The repository contains no participant-level data. ADNI data are available to
 qualified investigators from the LONI Image and Data Archive under its data-use
-agreement and are **not** redistributed here. `analysis/tau_kinetics_v4.py`
-reproduces every ADNI-derived number from the public ADNIMERGE2 tables once the
-analyst has access.
+agreement and are **not** redistributed here. Two inputs are therefore supplied on
+request rather than committed: `results/tau_cdrsb_join.csv`, the participant-level
+join of tau-PET slopes with the amyloid-clearance table of the companion paper, and
+the ADNIMERGE2 source tables themselves. With those two inputs in place,
+`analysis/tau_kinetics_v4.py` regenerates every ADNI-derived number in the text,
+and `analysis/tau_pet_models.py` rebuilds the join from UCBERKELEY_TAU_6MM.
+
+Scripts take their input locations from the environment, so nothing in the
+repository points at a particular machine:
+
+```
+ADNI_TAU_RDA      path to UCBERKELEY_TAU_6MM.rda or UCBERKELEY_TAUPVC_6MM.rda
+PAPER4_TANK_CSV   path to the Paper 4 amyloid-clearance table (patient_tank.csv)
+```
 
 ## The argument in one paragraph
 

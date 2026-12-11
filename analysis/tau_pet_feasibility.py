@@ -1,8 +1,10 @@
 import pandas as pd, numpy as np, rdata, warnings, numpy.linalg as la
 warnings.filterwarnings("ignore")
-DATA = r"C:\Users\otuya\Downloads\Compressed\ADNIMERGE2\ADNIMERGE2\data\UCBERKELEY_TAU_6MM.rda"
-TANK = r"C:\Users\otuya\OneDrive\Documents\001_manuscrip writing\016_Amyloid_Transfer_Function\Paper4_Ceiling\results\patient_tank.csv"
-OUT  = r"C:\Users\otuya\OneDrive\Documents\001_manuscrip writing\017_Tau_Clearance_Kinetics\results"
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+OUT = os.path.join(ROOT, "results")
+DATA = os.environ["ADNI_TAU_RDA"]
+TANK = os.environ["PAPER4_TANK_CSV"]
 
 conv = rdata.conversion.convert(rdata.parser.parse_file(DATA))
 raw = conv[list(conv.keys())[0]]

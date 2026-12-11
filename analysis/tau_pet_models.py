@@ -1,8 +1,18 @@
-import pandas as pd, numpy as np, rdata, warnings, numpy.linalg as la
+"""Builds results/tau_pet_slopes.csv and results/tau_cdrsb_join.csv (participant-level, not distributed).
+
+Requires: ADNIMERGE2 UCBERKELEY_TAU_6MM.rda, and the amyloid-clearance table from the
+companion Paper 4 model (columns RID, CL, amyloid_pos, slope, PTAU, WMH_pct).
+Set ADNI_TAU_RDA and PAPER4_TANK_CSV before running.
+"""
+import os, sys, pandas as pd, numpy as np, rdata, warnings, numpy.linalg as la
 warnings.filterwarnings("ignore")
-DATA = r"C:\Users\otuya\Downloads\Compressed\ADNIMERGE2\ADNIMERGE2\data\UCBERKELEY_TAU_6MM.rda"
-TANK = r"C:\Users\otuya\OneDrive\Documents\001_manuscrip writing\016_Amyloid_Transfer_Function\Paper4_Ceiling\results\patient_tank.csv"
-OUT  = r"C:\Users\otuya\OneDrive\Documents\001_manuscrip writing\017_Tau_Clearance_Kinetics\results"
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+OUT = os.path.join(ROOT, "results")
+DATA = os.environ.get("ADNI_TAU_RDA")
+TANK = os.environ.get("PAPER4_TANK_CSV")
+if not DATA or not TANK:
+    sys.exit("Set ADNI_TAU_RDA (UCBERKELEY_TAU_6MM.rda) and PAPER4_TANK_CSV (patient_tank.csv).")
 
 conv = rdata.conversion.convert(rdata.parser.parse_file(DATA))
 raw = conv[list(conv.keys())[0]]
@@ -19,8 +29,8 @@ for rid, g in raw.dropna(subset=["META_TEMPORAL_SUVR"]).groupby("RID"):
 ts = pd.DataFrame(rows, columns=["RID","tau_slope","n_scans","span_yr","tau0","tau_end"])
 tk = pd.read_csv(TANK).drop_duplicates(subset="RID")
 m  = ts.merge(tk, on="RID", how="inner")
-ts.to_csv(OUT + r"\tau_pet_slopes.csv", index=False)
-m.to_csv(OUT + r"\tau_cdrsb_join.csv", index=False)
+ts.to_csv(os.path.join(OUT, "tau_pet_slopes.csv"), index=False)
+m.to_csv(os.path.join(OUT, "tau_cdrsb_join.csv"), index=False)
 print("saved:", len(ts), len(m))
 
 def spear(x, y):

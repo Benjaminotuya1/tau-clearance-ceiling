@@ -12,7 +12,18 @@ warnings.filterwarnings("ignore")
 sys.stdout.reconfigure(encoding="utf-8")
 from scipy import stats
 
-raw = rdata.read_rda(r"C:\Users\otuya\Downloads\Compressed\ADNIMERGE2\ADNIMERGE2\data\UCBERKELEY_TAUPVC_6MM.rda")
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+OUT = os.path.join(ROOT, "results")
+DATA = os.environ.get("ADNI_TAU_RDA")
+if not DATA:
+    sys.exit("Set ADNI_TAU_RDA to the path of UCBERKELEY_TAUPVC_6MM.rda from ADNIMERGE2.")
+JOIN = os.path.join(OUT, "tau_cdrsb_join.csv")
+if not os.path.exists(JOIN):
+    sys.exit("results/tau_cdrsb_join.csv is not distributed here (ADNI data-use agreement); "
+             "request it from the author or rebuild it with analysis/tau_pet_models.py.")
+
+raw = rdata.read_rda(DATA)
 df = list(raw.values())[0]
 df = df.copy()
 df["RID"] = df["RID"].astype(int)
@@ -26,7 +37,7 @@ df = df.dropna(subset=["SCANDATE", "suvr"])
 print("scans", len(df), "rids", df.RID.nunique())
 print(df.groupby("RID").size().value_counts().sort_index().to_string())
 
-join = pd.read_csv(r"C:\Users\otuya\OneDrive\Documents\001_manuscrip writing\017_Tau_Clearance_Kinetics\results\tau_cdrsb_join.csv")
+join = pd.read_csv(JOIN)
 am = join.set_index("RID")["amyloid_pos"].to_dict()
 
 rows = []
@@ -82,6 +93,6 @@ R2 = 1 - resid.var()/y.var()
 print("\namyloid+ joint model (std predictors): beta_level=%.3f t=%.2f | beta_early=%.3f t=%.2f | R2=%.3f" % (beta[1], tt[1], beta[2], tt[2], R2))
 out["joint_pos"] = dict(beta_level=float(beta[1]), t_level=float(tt[1]), beta_early=float(beta[2]), t_early=float(tt[2]), r2=float(R2), n=len(sub))
 
-json.dump(out, open(r"C:\Users\otuya\OneDrive\Documents\001_manuscrip writing\017_Tau_Clearance_Kinetics\results\v5_out_of_sample.json","w"), indent=1)
-d.to_csv(r"C:\Users\otuya\OneDrive\Documents\001_manuscrip writing\017_Tau_Clearance_Kinetics\results\v5_oos_table.csv", index=False)
+json.dump(out, open(os.path.join(OUT, "v5_out_of_sample.json"), "w"), indent=1)
+d.to_csv(os.path.join(OUT, "v5_oos_table.csv"), index=False)
 print("\nsaved")
