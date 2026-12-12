@@ -157,35 +157,42 @@ def main():
         rows.append(["rate: %.4f" % b["delta"], b["n"], b["n_dropout"]])
     for b in J["power"]["by_n"]:
         rows.append(["rate: fixed n = %d" % b["n"], "MDE %.4f" % b["mde_rate"], ""])
-    # level endpoint: total-burden vs pathological excess above the N baseline
-    sd_level = J["power"]["sd_level"]
+    # level endpoint: total-burden vs pathological excess above the N baseline,
+    # sized under the baseline cross-sectional SD and the empirical first-last change SD.
+    import math as _math
     b0 = J["cohort"]["tau0_mean"]
     exc = b0 - J["cohort"]["tau0_neg_mean"]
-    import math as _math
-    z = 1.96 + 0.84
-    def _n(delta):
-        return _math.ceil(2 * (z * sd_level / delta) ** 2)
+    sd_change = J["power"]["sd_change"]
+    base = {r["pct"]: r for r in J["power"]["level_by_baseline"]}
+    chg = {r["pct"]: r for r in J["power"]["level_by_change"]}
+    def _drop(n):
+        return _math.ceil(n / 0.8)
     level_rows = [
-        ("level: 20% of total SUVR", 0.20 * b0),
-        ("level: 25% of total SUVR", 0.25 * b0),
-        ("level: 20% of excess tau (> N baseline)", 0.20 * exc),
-        ("level: 25% of excess tau (> N baseline)", 0.25 * exc),
+        ("level: 20% total SUVR (baseline SD)", base[0.20]["n_total"]),
+        ("level: 25% total SUVR (baseline SD)", base[0.25]["n_total"]),
+        ("level: 20% total SUVR (change SD)", chg[0.20]["n_total"]),
+        ("level: 25% total SUVR (change SD)", chg[0.25]["n_total"]),
+        ("level: 20% excess tau (baseline SD)", base[0.20]["n_excess"]),
+        ("level: 25% excess tau (baseline SD)", base[0.25]["n_excess"]),
+        ("level: 20% excess tau (change SD)", chg[0.20]["n_excess"]),
+        ("level: 25% excess tau (change SD)", chg[0.25]["n_excess"]),
     ]
-    for lab, delta in level_rows:
-        n = _n(delta)
-        rows.append([lab, n, _math.ceil(n / 0.8)])
+    for lab, n in level_rows:
+        rows.append([lab, n, _drop(n)])
     table(d, "Table S3. Sample size for a two-arm rate-based endpoint, minimum "
              "detectable effect at fixed n, and the level-endpoint sensitivity.",
           ["Endpoint and effect", "n per arm (80% power)", "n per arm (+20% dropout)"],
           rows, widths=[7.2, 4.0, 4.0],
           note="SD of the tau slope is %.4f SUVR/yr at 80%% power. The first five rows are the effect "
                "sizes 0.02-0.08; the fixed-n rows invert the same calculation. Level-endpoint rows use "
-               "the between-person baseline SD of %.3f SUVR. In the total-burden framing the reduction "
+               "either the between-person baseline SD of %.3f SUVR or the empirical first-last within-person "
+               "change SD of %.3f SUVR. In the total-burden framing the reduction "
                "is applied to baseline SUVR (mean %.3f); in the pathological-excess framing it is applied "
-               "to the SUVR above the amyloid-negative baseline (mean %.3f; excess %.3f SUVR). The "
-               "change-from-baseline SD was not available, so the excess-tau sample sizes are lower "
-               "bounds on what a longitudinal change analysis would require."
-               % (J["power"]["sd_rate"], sd_level, b0, J["cohort"]["tau0_neg_mean"], exc))
+               "to the SUVR above the amyloid-negative baseline (mean %.3f; excess %.3f SUVR). The change "
+               "SD spans a median 3.1-year follow-up; a per-visit RDA or an 18-month change endpoint would "
+               "refine it."
+               % (J["power"]["sd_rate"], J["power"]["sd_level"], sd_change, b0,
+                  J["cohort"]["tau0_neg_mean"], exc))
 
     # ---------------------------------------------------------------- Table S4
     M = J["models"]

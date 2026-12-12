@@ -43,7 +43,7 @@ letter, then the audit table and reviewer suggestions as "Supplementary/Other".
 - [x] Numbered sections 1–5; subsections numbered 2.1, 3.1, and so on.
 - [x] Three main-text tables and five supplementary tables, all called out in the text.
 - [x] Three figures, each called out; captions self-contained and placed after the reference list.
-- [x] Main text 5,731 words from Introduction to Conclusions; IMRaD order.
+- [x] Main text 5,734 words from Introduction to Conclusions; IMRaD order.
 - [x] No claim of a treatment effect; the months-bought quantity is labelled an association-based upper bound wherever it appears, and the falsification conditions are stated in Section 4.2.
 
 ## 3. Changes made for this submission
@@ -57,8 +57,9 @@ letter, then the audit table and reviewer suggestions as "Supplementary/Other".
 7. Supplementary Table S4 denominator corrected to n = 166; Table S2 second-column header aligned with main Table 3; ADNI source table names unified between main text and Note S1.
 8. Table 2 adjusted R² recomputed; the amyloid-positive threshold in Section 2.3 stated explicitly as Centiloid ≥ 25 to match the data and Note S1; amyloid-negative net growth corrected to 0.17%.
 9. A direct human CNS tau turnover measurement (Sato et al. 2018, CSF tau half-life 23 ± 6.4 days) added to ground the turnover assumption; Section 4.5 distinguishes this measured CSF value from the unmeasured soluble/aggregated split in the older, heavily burdened brain.
-10. Level-endpoint sample size reported under two framings: total burden, and pathological excess above the amyloid-negative baseline (mean 1.185; excess 0.244 SUVR). The excess-tau requirement (~480–760 per arm) and the change-from-baseline SD limitation are stated in Section 2.4, Section 3.6 and Table S3.
+10. Level-endpoint sample size reported under two spread assumptions (cross-sectional baseline SD 0.338; empirical first-last change SD 0.213) and two burden framings (total SUVR; pathological excess above the amyloid-negative baseline, mean 1.185; excess 0.244 SUVR). Baseline-SD excess requirement 484–756/arm; change-SD excess 193–301/arm; the change SD spans a median 3.1-year follow-up and a per-visit RDA would refine it (Section 2.4, Section 3.6, Table S3).
 11. Section 3.5 wording tightened so the months are read as a cross-sectional, stage-confounded association, not as a prediction that lowering SUVR restores early-stage cognitive velocity.
+12. Cover-letter claim count corrected to two main claims; the three falsification observations are listed separately.
 
 ## 4. Reference verification
 
@@ -95,5 +96,5 @@ entry was resolved directly against Crossref DOI 10.1016/j.neuron.2018.02.015.
 - Figure 2B depends on a cross-sectional CDR-SB-per-SUVR coefficient; the bootstrap ribbon and the slow/fast drift columns exist to show its size.
 - The split-window test (Section 3.4, Table S5) returns a null for amyloid-positive participants and a reversed association for amyloid-negative ones; both are reported, the second attributed to tracer-floor measurement error.
 - Human CNS tau turnover has been measured in CSF (~23 days, Sato et al. 2018), but the soluble versus aggregated pool split in an older, heavily burdened brain is not measured; the 8.3-year crossover is the margin on that assumption.
-- An LME random-slope model and an independent validation cohort would need per-visit ADNI data not available in this analysis; the ≥3-scan split-window check in Table S5 is the offline robustness test, and this gap is stated in the limitations.
+- An LME random-slope model and an independent validation cohort would need per-visit ADNI data not available in this analysis; the ≥3-scan split-window check in Table S5 is the offline robustness test, and this gap is stated in the limitations. The level-endpoint change SD is a first-to-last estimate over a median 3.1-year follow-up, not a per-visit mixed-model residual.
 - Single ADNI cohort, n = 166 amyloid-positive; no independent validation cohort is available in this analysis.

@@ -156,8 +156,23 @@ def mde_from(n):
 power_rows = [{"delta": d, "n": n_for(d, sd_rate), "n_dropout": math.ceil(n_for(d, sd_rate) / 0.8)}
               for d in [0.02, 0.03, 0.0414, 0.06, 0.08]]
 power_fixed = [{"n": n, "mde_rate": mde_from(n)} for n in [50, 100, 150, 200, 300]]
-# level endpoint: detect a 25% reduction in baseline tau with the between-person SD
+# level endpoint: detect a 20/25% reduction under two spread assumptions.
+# sd_level = cross-sectional baseline SD; sd_change = empirical first-to-last
+# within-person change SD (dTau), the change-from-baseline endpoint spread.
 sd_level = tau0_sd
+sd_change = float(dTau.std(ddof=1))
+excess = tau0_mean - tau0_neg_mean
+def level_rows(spread):
+    rows = []
+    for pct in (0.20, 0.25):
+        d_total = pct * tau0_mean
+        d_excess = pct * excess
+        rows.append({"pct": pct,
+                     "n_total": n_for(d_total, spread),
+                     "n_excess": n_for(d_excess, spread)})
+    return rows
+level_by_baseline = level_rows(sd_level)
+level_by_change = level_rows(sd_change)
 n_level_25 = n_for(0.25 * tau0_mean, sd_level)
 n_level_20 = n_for(0.20 * tau0_mean, sd_level)
 
@@ -198,7 +213,10 @@ out = {
     "ceiling": {"rows": ceil_rows, "obs_implied": [{"reduction": o, "months": months_for(o, drifts["trial_average"])} for o in obs_reductions]},
     "power": {"by_effect": power_rows, "by_n": power_fixed,
               "n_level_25pct": n_level_25, "n_level_20pct": n_level_20,
-              "sd_rate": sd_rate, "sd_level": sd_level},
+              "sd_rate": sd_rate, "sd_level": sd_level, "sd_change": sd_change,
+              "excess": excess,
+              "level_by_baseline": level_by_baseline,
+              "level_by_change": level_by_change},
     "coherence": coherence,
 }
 with open(os.path.join(OUT, "v4_robustness.json"), "w", encoding="utf-8") as f:

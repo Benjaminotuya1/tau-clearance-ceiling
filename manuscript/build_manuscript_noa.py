@@ -470,17 +470,17 @@ para("Three limitations of the measurement are stated here rather than in the di
      "produces the negative slopes seen in 10% of amyloid-positive participants [[barnett2005]].")
 
 h2("2.4. Trial size")
-para("Sample sizes assume a two-sample comparison of accumulation rates, two-sided \u03b1 = 0.05, 80% power, "
-     "and the observed between-participant standard deviation of the tau slope (0.0853 SUVR/yr), with a 20% "
-     "allowance for dropout. The minimum detectable effect at a fixed sample size is reported for the same "
-     "standard deviation. For the level endpoint, the standard deviation is the between-participant standard "
-     "deviation of baseline SUVR (0.338), and the effect is specified as a 20% or 25% reduction in burden. "
-     "Two framings are reported. In the total-burden framing the reduction is applied to baseline SUVR; in the "
-     "pathological-excess framing it is applied to the SUVR above the amyloid-negative baseline (mean 1.185; "
-     "excess 0.244 SUVR in this sample), because background tracer binding is not a drug-responsive signal. "
-     "A change-from-baseline standard deviation was not available in this analysis, so the level-endpoint "
-     "estimates use the between-person baseline SD as the spread; the excess-tau sample sizes are lower "
-     "bounds on what a longitudinal change analysis would require.")
+para("Sample sizes assume a two-sample comparison, two-sided \u03b1 = 0.05, 80% power, with a 20% "
+     "allowance for dropout. The rate endpoint uses the between-participant SD of the tau slope "
+     "(0.0853 SUVR/yr). For the level endpoint we size the reduction under two spread assumptions: the "
+     "cross-sectional baseline SD (0.338 SUVR), and the empirical first-to-last within-person change SD "
+     "(0.213 SUVR) computed from the 166 amyloid-positive participants' first and last tau PET. The effect "
+     "is a 20% or 25% reduction in burden, under two framings. In the total-burden framing the reduction is "
+     "applied to baseline SUVR; in the pathological-excess framing it is applied to the SUVR above the "
+     "amyloid-negative baseline (mean 1.185; excess 0.244 SUVR in this sample), because background tracer "
+     "binding is not a drug-responsive signal. The change SD spans a median 3.1-year follow-up; a per-visit "
+     "RDA or an 18-month change endpoint would refine it, and the baseline-SD estimates are conservative "
+     "relative to the change-SD estimates.")
 
 h2("2.5. Reproducibility")
 para("All numbers in this paper are produced by scripts in the accompanying repository: one that fits "
@@ -687,14 +687,15 @@ para("Read the other way, the minimum detectable effect at 100 participants per 
      "a halving of accumulation from no effect, and a compound that removes a quarter of the rate would need "
      "127 per arm to be seen.")
 
-para("Under a total-burden framing the level endpoint is far cheaper, because the between-person variance in "
+para("Under the baseline SD (0.338) the level endpoint is far cheaper, because the between-person variance in "
      "level is large relative to the effect being sought: 15 participants per arm detect a 25% reduction in "
-     "baseline tau, and 22 detect a 20% reduction. Expressed on the pathological excess above the "
+     "baseline tau, and 22 detect a 20% reduction; sized on the empirical change SD (0.213) these fall to 6 "
+     "and 9 per arm. Expressed on the pathological excess above the "
      "amyloid-negative baseline (0.244 SUVR), however, a 20\u201325% reduction corresponds to only "
-     "0.049\u20130.061 SUVR, and against the baseline SD of 0.338 the required sample rises to roughly "
-     "480\u2013760 per arm; these are lower bounds because the change-from-baseline spread was not "
-     "available. The level endpoint still outperforms the rate endpoint under the total-burden framing, but "
-     "its advantage shrinks substantially when the target is pathological excess rather than total signal. "
+     "0.049\u20130.061 SUVR; against the baseline SD the required sample rises to 484\u2013756 per arm, "
+     "and against the change SD to 193\u2013301 per arm. The level endpoint still outperforms the rate "
+     "endpoint under the total-burden framing, but its advantage shrinks substantially when the target is "
+     "pathological excess rather than total signal. "
      "The practical consequence of Section 3.3 is endpoint selection rather than enrolment: if the state, "
      "not the flux, carries the clinical association, a trial should measure the state, and the level "
      "endpoint must be sized on the pathological excess it can actually move.")

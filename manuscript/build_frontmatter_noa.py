@@ -148,7 +148,7 @@ def cover_letter(n_abs):
          "tau-lowering modality is potent, but whether potency is even the variable "
          "that decides the outcome."),
 
-        ("The paper makes three claims, each supported by analysis reported in the "
+        ("The paper makes two main claims, each supported by analysis reported in the "
          "text. First, in 545 participants with at least two tau PET scans from ADNI, 442 "
          "of whom also have paired clinical follow-up, measured accumulation is "
          "%0.1f%% per year (median), small enough relative to turnover that the "
@@ -157,10 +157,11 @@ def cover_letter(n_abs):
          "signal is the tau level, not its rate: adding tau level to a model of CDR-SB "
          "change raises R\u00b2 by 0.222 (partial F = 56.8), whereas adding the rate "
          "raises it by 0.012 (F = 2.3), and this dissociation also holds within person. "
-         "Under a total-burden framing a level-based endpoint needs 15-22 participants "
-         "per arm against 67-286 for a rate endpoint; expressed on pathological excess "
-         "above the amyloid-negative baseline, the level requirement rises, and both "
-         "estimates are reported with their assumptions stated. "
+         "Under the baseline cross-sectional SD a level endpoint needs 15-22 participants "
+         "per arm (6-9 on the empirical first-last change SD), against 67-286 for a rate "
+         "endpoint; sized on pathological excess above the amyloid-negative baseline the "
+         "requirement rises to 193-756 per arm, and both spread assumptions are reported "
+         "with their assumptions stated. "
          % (100 * J["cohort"]["g_median"])),
 
         ("The manuscript fits the " + JOURNAL + " because it bears on an aging-related "

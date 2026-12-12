@@ -296,7 +296,33 @@
     "n_level_25pct": 15,
     "n_level_20pct": 22,
     "sd_rate": 0.08529066066985376,
-    "sd_level": 0.3381188665366007
+    "sd_level": 0.3381188665366007,
+    "sd_change": 0.21324031740793434,
+    "excess": 0.24355928060066323,
+    "level_by_baseline": [
+      {
+        "pct": 0.2,
+        "n_total": 22,
+        "n_excess": 756
+      },
+      {
+        "pct": 0.25,
+        "n_total": 15,
+        "n_excess": 484
+      }
+    ],
+    "level_by_change": [
+      {
+        "pct": 0.2,
+        "n_total": 9,
+        "n_excess": 301
+      },
+      {
+        "pct": 0.25,
+        "n_total": 6,
+        "n_excess": 193
+      }
+    ]
   },
   "coherence": {
     "paper4_months_18mo": [
