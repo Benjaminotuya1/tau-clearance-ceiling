@@ -25,7 +25,7 @@ from build_package_docs import render, audit_docx  # noqa: E402
 HIGHLIGHTS = [
     "Reachability, not potency, caps the benefit of a tau-clearing molecule",
     "Tau level, not accumulation rate, predicts CDR-SB decline in ADNI",
-    "A level endpoint needs 15-22 per arm; a rate endpoint 67-286",
+    "Level endpoint, total burden: 15-22/arm; rate 67-286; excess-tau in Table S3",
     "A reported PET reduction bounds the reachable fraction f from below",
     "Turnover inequality is slack by 2-4 orders of magnitude below a decade",
 ]
