@@ -138,7 +138,7 @@ for fv, lab, dy, dx in [(0.10, "0.10 \u2192 %.1f mo" % float(np.interp(0.10, f, 
     b.plot([fv], [mm], "o", ms=5, color=RED, zorder=5)
     b.annotate(lab, xy=(fv, mm), xytext=(fv + dx, mm + dy), fontsize=7.5, color=RED)
 b.axhspan(*J["coherence"]["paper4_months_18mo"], color=GREY, alpha=0.13, linewidth=0)
-b.text(0.495, 3.3, "amyloid ceiling\n(Paper 4)", fontsize=7, color=GREY, ha="right")
+b.text(0.495, 3.3, "amyloid ceiling\n(4.1\u20137.7 mo)", fontsize=7, color=GREY, ha="right")
 b.set_xlabel("turnable fraction of the PET signal, f")
 b.set_ylabel("benefit over 18 months (months)")
 b.set_title("B  What clearance can buy", loc="left", fontweight="bold")

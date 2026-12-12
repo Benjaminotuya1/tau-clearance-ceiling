@@ -7,3 +7,9 @@ Thumbs.db
 desktop.ini
 ~$*
 results/v5_oos_table.csv
+
+# Word submission outputs are kept local; the code, result JSONs and figures are archived
+*.docx
+manuscript/Submission_Package_NOA/
+manuscript/Submission_Package_BMB/
+manuscript/Submission_Package/
