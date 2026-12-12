@@ -190,7 +190,7 @@ def audit_docx(csv_path, out_path):
     _page_number_footer(sec)
 
     par = doc.add_paragraph()
-    _set_font(par.add_run("Reference audit \u2014 45 entries, resolved DOI by DOI"), size=14, bold=True)
+    _set_font(par.add_run("Reference audit \u2014 %d entries, resolved DOI by DOI" % len(rows)), size=14, bold=True)
     par = doc.add_paragraph()
     _set_font(
         par.add_run(

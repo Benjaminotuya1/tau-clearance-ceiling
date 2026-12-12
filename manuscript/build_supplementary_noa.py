@@ -154,19 +154,38 @@ def main():
     # ---------------------------------------------------------------- Table S3
     rows = []
     for b in J["power"]["by_effect"]:
-        rows.append(["%.4f" % b["delta"], b["n"], b["n_dropout"]])
+        rows.append(["rate: %.4f" % b["delta"], b["n"], b["n_dropout"]])
     for b in J["power"]["by_n"]:
-        rows.append(["\u2014 (fixed n = %d)" % b["n"], "MDE %.4f" % b["mde_rate"], ""])
-    table(d, "Table S3. Sample size for a two-arm rate-based endpoint, and minimum "
-             "detectable effect at fixed n.",
-          ["True reduction (SUVR/yr)", "n per arm (80% power)", "n per arm (+20% dropout)"],
-          rows, widths=[6.0, 5.0, 5.0],
+        rows.append(["rate: fixed n = %d" % b["n"], "MDE %.4f" % b["mde_rate"], ""])
+    # level endpoint: total-burden vs pathological excess above the N baseline
+    sd_level = J["power"]["sd_level"]
+    b0 = J["cohort"]["tau0_mean"]
+    exc = b0 - J["cohort"]["tau0_neg_mean"]
+    import math as _math
+    z = 1.96 + 0.84
+    def _n(delta):
+        return _math.ceil(2 * (z * sd_level / delta) ** 2)
+    level_rows = [
+        ("level: 20% of total SUVR", 0.20 * b0),
+        ("level: 25% of total SUVR", 0.25 * b0),
+        ("level: 20% of excess tau (> N baseline)", 0.20 * exc),
+        ("level: 25% of excess tau (> N baseline)", 0.25 * exc),
+    ]
+    for lab, delta in level_rows:
+        n = _n(delta)
+        rows.append([lab, n, _math.ceil(n / 0.8)])
+    table(d, "Table S3. Sample size for a two-arm rate-based endpoint, minimum "
+             "detectable effect at fixed n, and the level-endpoint sensitivity.",
+          ["Endpoint and effect", "n per arm (80% power)", "n per arm (+20% dropout)"],
+          rows, widths=[7.2, 4.0, 4.0],
           note="SD of the tau slope is %.4f SUVR/yr at 80%% power. The first five rows are the effect "
-               "sizes 0.02-0.08; the remaining rows invert the same calculation at fixed "
-               "n. A level-based endpoint reaches 80%% power with %d (25%% reduction) to "
-               "%d (20%% reduction) participants per arm; the threshold table uses 80%% power."
-               % (J["power"]["sd_rate"], J["power"]["n_level_25pct"],
-                  J["power"]["n_level_20pct"]))
+               "sizes 0.02-0.08; the fixed-n rows invert the same calculation. Level-endpoint rows use "
+               "the between-person baseline SD of %.3f SUVR. In the total-burden framing the reduction "
+               "is applied to baseline SUVR (mean %.3f); in the pathological-excess framing it is applied "
+               "to the SUVR above the amyloid-negative baseline (mean %.3f; excess %.3f SUVR). The "
+               "change-from-baseline SD was not available, so the excess-tau sample sizes are lower "
+               "bounds on what a longitudinal change analysis would require."
+               % (J["power"]["sd_rate"], sd_level, b0, J["cohort"]["tau0_neg_mean"], exc))
 
     # ---------------------------------------------------------------- Table S4
     M = J["models"]

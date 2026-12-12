@@ -279,8 +279,8 @@ def figure(path, width_cm=15.5):
 # ------------------------------------------------------------------ title block
 tp = doc.add_paragraph()
 tp.paragraph_format.space_after = Pt(10)
-r = tp.add_run("Potency is not the binding constraint: a kinetic calibration of what "
-               "tau-clearing modalities can and cannot achieve")
+r = tp.add_run("State versus flux in longitudinal tau PET: baseline burden, "
+               "soluble-pool reachability, and clinical-trial bounds in Alzheimer's disease")
 r.bold = True
 r.font.size = Pt(15)
 tp.alignment = WD_ALIGN_PARAGRAPH.LEFT
@@ -302,17 +302,19 @@ r.font.size = Pt(10)
 
 # ------------------------------------------------------------------ abstract
 h1("Abstract")
-ABSTRACT_TEXT = ("Potency, the in vitro clearance multiplier of a compound, is the standard "
- "measure of tau-lowering modalities. We ask what multiplier turnover requires and what it buys, "
- "calibrated against longitudinal ADNI tau PET. In 166 amyloid-positive participants with serial PET, net accumulation was 2.4% per year "
- "(0.041 SUVR/yr); the multiplier needed to stop accumulation lies just above unity, and a "
- "three-fold degrader exceeds it by two to four orders of magnitude. What binds is reachability: "
- "turnover cannot access filaments, so a perfect degrader of soluble tau lowers the PET signal by a "
- "fraction f and no more. Baseline tau level predicted CDR-SB decline (\u03b2 = 1.47 points/yr per "
- "SUVR; \u0394R\u00b2 = 0.222; F = 56.8), but the accumulation rate did not (\u0394R\u00b2 = 0.012; "
- "F = 2.3); at f = 0.2 the benefit is 4.6 months over 18 months (95% CI 3.2\u20136.5). A level "
- "endpoint needs 15\u201322 participants per arm; a rate endpoint needs 67\u2013286. The question "
- "is which pool a molecule reaches, not how strong it is.")
+ABSTRACT_TEXT = ("In 166 amyloid-positive participants from the Alzheimer's Disease "
+ "Neuroimaging Initiative with serial tau PET, baseline tau level predicted the rate of "
+ "CDR-SB decline, whereas the accumulation rate did not. Net accumulation was 2.4% per "
+ "year (0.041 SUVR/yr); the level association was \u03b2 = 1.47 points/yr per SUVR "
+ "(\u0394R\u00b2 = 0.222, F = 56.8), while the rate added \u0394R\u00b2 = 0.012 "
+ "(F = 2.3). We calibrate what turnover clearance can and cannot buy: the multiplier "
+ "required to halt accumulation lies just above unity, and a three-fold degrader exceeds "
+ "it by two to four orders of magnitude. What binds is reachability, not potency: "
+ "turnover cannot access filaments, so a perfect degrader of soluble tau lowers the PET "
+ "signal by a fraction f and no more. At f = 0.2 the benefit is 4.6 months over 18 "
+ "months (95% CI 3.2\u20136.5). Under a total-burden framing, a level endpoint needs "
+ "15\u201322 participants per arm; a rate endpoint needs 67\u2013286. The question is "
+ "which pool a molecule reaches, not how strong it is.")
 print("abstract words:", len(re.findall(r"\S+", ABSTRACT_TEXT)))
 assert len(re.findall(r"\S+", ABSTRACT_TEXT)) <= 170
 para(ABSTRACT_TEXT, count=False, align=WD_ALIGN_PARAGRAPH.JUSTIFY)
@@ -402,9 +404,10 @@ para("where g is the fractional net growth measured as the ratio of the observed
      "net decay rate must be r = \u2212ln(1 \u2212 \u03b4)/t, and the requirement becomes")
 equation("m > 1 + (g + r)/k0")
 para("Fractional turnover and half-life are related by k0 = ln2/h, with h in years. We evaluate the "
-     "inequality on a grid of half-lives from one day to one hundred years, which spans the range reported "
-     "for soluble proteins in mammalian cells [[toyama2013]] and the much slower effective turnover of "
-     "aggregated material. We report the multiplier required to halt growth, the multiplier required to "
+     "inequality on a grid of half-lives from one day to one hundred years, spanning the measured "
+     "turnover of CSF tau in the human CNS (~23 days; [[sato2018]]), the faster turnover of tau in "
+     "cultured neurons, and the much slower effective turnover of aggregated material. We report the "
+     "multiplier required to halt growth, the multiplier required to "
      "remove a quarter of the pool within two years, and the two crossover half-lives at which a three-fold "
      "degrader only just satisfies each requirement.")
 
@@ -471,7 +474,13 @@ para("Sample sizes assume a two-sample comparison of accumulation rates, two-sid
      "and the observed between-participant standard deviation of the tau slope (0.0853 SUVR/yr), with a 20% "
      "allowance for dropout. The minimum detectable effect at a fixed sample size is reported for the same "
      "standard deviation. For the level endpoint, the standard deviation is the between-participant standard "
-     "deviation of baseline SUVR (0.338), and the effect is specified as a 20% or 25% reduction in burden.")
+     "deviation of baseline SUVR (0.338), and the effect is specified as a 20% or 25% reduction in burden. "
+     "Two framings are reported. In the total-burden framing the reduction is applied to baseline SUVR; in the "
+     "pathological-excess framing it is applied to the SUVR above the amyloid-negative baseline (mean 1.185; "
+     "excess 0.244 SUVR in this sample), because background tracer binding is not a drug-responsive signal. "
+     "A change-from-baseline standard deviation was not available in this analysis, so the level-endpoint "
+     "estimates use the between-person baseline SD as the spread; the excess-tau sample sizes are lower "
+     "bounds on what a longitudinal change analysis would require.")
 
 h2("2.5. Reproducibility")
 para("All numbers in this paper are produced by scripts in the accompanying repository: one that fits "
@@ -629,8 +638,11 @@ para("Because the observable reduction is capped at f, the clinical benefit is l
 para("The numbers move with the drift assumption but not enough to change the conclusion: at a slow "
      "untreated decline of 1.29 points/yr the f = 0.2 benefit is 5.9 months, and at a fast decline of 2.40 "
      "points/yr it is 3.2 months. They also move with the coefficient: the bootstrap interval on \u03b2 "
-     "spans 1.04 to 2.09, so the f = 0.2 estimate ranges from 3.2 to 6.5 months on that axis alone. The "
-     "honest summary is an order of magnitude \u2014 a few months, not a year \u2014 rather than a point "
+     "spans 1.04 to 2.09, so the f = 0.2 estimate ranges from 3.2 to 6.5 months on that axis alone. "
+     "These months translate a cross-sectional, stage-confounded association; they do not imply that "
+     "lowering SUVR in a late-stage participant would restore an early-stage cognitive velocity, and the "
+     "coefficient mixes the effect of tau with that of disease stage. The honest summary is an order of "
+     "magnitude \u2014 a few months, not a year \u2014 rather than a point "
      "estimate.")
 
 para("Two features of this table deserve emphasis. First, the ceiling is not far from the amyloid ceiling. "
@@ -675,12 +687,17 @@ para("Read the other way, the minimum detectable effect at 100 participants per 
      "a halving of accumulation from no effect, and a compound that removes a quarter of the rate would need "
      "127 per arm to be seen.")
 
-para("The level endpoint is far cheaper, because the between-person variance in level is large relative to "
-     "the effect being sought: 15 participants per arm detect a 25% reduction in baseline tau, and 22 detect "
-     "a 20% reduction. This asymmetry is the practical consequence of Section 3.3. If the state rather than "
-     "the flux carries the clinical association, then a trial should measure the state, and a trial that "
-     "measures the state needs an order of magnitude fewer participants than one that measures the flux. "
-     "The design problem is endpoint selection, not enrolment.")
+para("Under a total-burden framing the level endpoint is far cheaper, because the between-person variance in "
+     "level is large relative to the effect being sought: 15 participants per arm detect a 25% reduction in "
+     "baseline tau, and 22 detect a 20% reduction. Expressed on the pathological excess above the "
+     "amyloid-negative baseline (0.244 SUVR), however, a 20\u201325% reduction corresponds to only "
+     "0.049\u20130.061 SUVR, and against the baseline SD of 0.338 the required sample rises to roughly "
+     "480\u2013760 per arm; these are lower bounds because the change-from-baseline spread was not "
+     "available. The level endpoint still outperforms the rate endpoint under the total-burden framing, but "
+     "its advantage shrinks substantially when the target is pathological excess rather than total signal. "
+     "The practical consequence of Section 3.3 is endpoint selection rather than enrolment: if the state, "
+     "not the flux, carries the clinical association, a trial should measure the state, and the level "
+     "endpoint must be sized on the pathological excess it can actually move.")
 
 # ------------------------------------------------------------------ 4 Discussion
 h1("4. Discussion")
@@ -719,7 +736,8 @@ para("The third reason changes what trials should measure, and it is the most co
      "decline, at a sample size set by a variance that is mostly measurement error. The result is a trial "
      "that is expensive relative to the question it answers, and a negative result that is uninformative "
      "about the molecule. The alternative is not exotic: baseline or endpoint tau level is measured by the "
-     "same scan, has four times the standardised association with decline, and needs a tenth of the sample.")
+     "same scan, has four times the standardised association with decline, and needs a far smaller sample "
+     "under the total-burden framing (Section 3.6).")
 
 h2("4.2. What would falsify the argument")
 para("The claims in this paper are falsifiable in three specific ways, and a referee is entitled to ask for "
@@ -738,13 +756,13 @@ para("The claims in this paper are falsifiable in three specific ways, and a ref
 
      "wrong by two to three orders of magnitude before the conclusion inverted.")
 
-para("The third is the one that cannot be settled with existing data and the one this paper is least able "
-     "to defend against. The half-lives used here, two to twenty days, are those of soluble cytosolic "
-     "protein [[toyama2013]]; they are not measurements of tau in human brain. If tau in the adult human "
-     "brain turns over with a half-life of years, the inequality tightens by three orders of magnitude and "
-     "the conclusion changes from 'potency is slack' to 'potency is marginal'. The crossover at 8.3 years is "
-     "the quantitative form of that risk, and it is the reason the next section names the experiment that "
-     "would close it.")
+para("The third is the one the present cohort cannot settle and the one this paper is least able to defend "
+     "against. Stable-isotope work has measured a human CNS CSF tau half-life of about 23 days [[sato2018]], "
+     "but whether the filamentous pool in an older, heavily burdened brain turns over on the same timescale "
+     "is not established. If tau in the adult brain turns over with a half-life of years, the inequality "
+     "tightens and the conclusion moves from 'potency is slack' to 'potency is marginal'. The crossover at "
+     "8.3 years is the quantitative form of that risk, and it is the reason the next section names the "
+     "measurement that would close it.")
 
 h2("4.3. Sequence, combination and what the cohort can and cannot say")
 para("The most attractive clinical hypothesis to come out of this arithmetic is that clearance should be "
@@ -791,20 +809,21 @@ para("Fifth, the clinical translation uses a single drift constant, 1.66 CDR-SB 
      "association, a burden and an assumption, each stated so that a reader can replace it.")
 
 h2("4.5. The measurement that would settle potency")
-para("One experiment would convert the largest assumption in this paper into a number: the turnover rate of "
-     "tau in the adult human brain, measured by stable-isotope labelling of newly synthesised protein in CSF "
-     "or by imaging after a labelled precursor. The method exists and has been applied to other long-lived "
-     "proteins [[toyama2013]]; what has not been done is the measurement in tau, in the age group that "
-     "matters, with enough participants to separate the soluble from the aggregated pool. Until it is done, "
-     "the two-to-twenty-day half-lives used here are an assumption imported from cytosolic protein "
-     "generally, and the crossover at 8.3 years is the measure of how much that assumption is worth.")
+para("Stable-isotope labelling has already measured tau turnover in the human CNS: Sato et al. (2018) "
+     "reported a CSF tau half-life of 23 \u00b1 6.4 days in cognitively normal and mild AD participants, with "
+     "faster turnover in cultured neurons [[sato2018]]. What remains open is to separate the soluble and "
+     "aggregated pools within the adult brain, and to measure turnover in the older, heavily burdened "
+     "population that trials target; the CSF signal cannot by itself say how fast filamentous tau turns over. "
+     "Until that separation is measured, the 2\u201320 day half-lives used here bracket the reported human "
+     "CNS and cellular values, and the crossover at 8.3 years is the margin on that assumption.")
 
 para("A second, cheaper measurement would bound f. Any degrader trial that reports a percentage reduction "
      "in tau PET identifies f from below, and the sequence of reductions across doses maps the reachable "
      "fraction directly. A programme that reports 10%, 25% and 45% reductions at escalating exposure has "
      "measured f, the ceiling, and the months bought, in one study, without a mechanistic assay. That is the "
      "trial this arithmetic argues for: a dose-ranging study with a level endpoint and a tau PET readout, "
-     "sized at 22 participants per arm, rather than a large trial against a rate endpoint sized at 127.")
+     "sized at 22 participants per arm under the total-burden framing (the pathological-excess sizing is in "
+     "Table S3), rather than a large trial against a rate endpoint sized at 127.")
 
 # ------------------------------------------------------------------ 5 Conclusions
 h1("5. Conclusions")
@@ -837,6 +856,10 @@ declarations = [
     ("Author contributions", "Benjamin Goodluck Otuya: Conceptualization; Formal analysis; Methodology; "
                 "Software; Validation; Visualization; Writing \u2013 original draft; Writing \u2013 review "
                 "& editing."),
+    ("Verification", "The author confirms that this manuscript has not been published previously, is not "
+                "under consideration for publication elsewhere, and is approved by all authors; if accepted, "
+                "it will not be published elsewhere in the same form, in English or any other language, "
+                "without the written consent of the copyright holder."),
 ]
 for label, text in declarations:
     p = doc.add_paragraph()
@@ -892,8 +915,9 @@ legend("Fig. 3. Sample size for the two tau endpoints. (A) Participants per arm 
        "difference in accumulation rate at 80% power, with the observed standard deviation of 0.0853 "
        "SUVR/yr; labelled points correspond to 0.020, 0.030, 0.041 and 0.060 SUVR/yr. (B) Minimum "
        "detectable effect in accumulation rate at a fixed sample size; the dashed line is the measured "
-       "accumulation rate. The level endpoint requires 15\u201322 participants per arm for a 20\u201325% "
-       "reduction.")
+       "accumulation rate. Under the total-burden framing the level endpoint requires 15\u201322 "
+       "participants per arm for a 20\u201325% reduction; sizing on the pathological excess above the "
+       "tracer floor is reported in Table S3.")
 
 out = os.path.join(MS, "Manuscript_NOA.docx")
 doc.save(out)

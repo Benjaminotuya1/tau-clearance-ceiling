@@ -52,6 +52,7 @@ g_mean = float(np.mean(tslope) / np.mean(tau0))
 g_neg = float(np.mean(v("tau_slope", N)) / np.mean(v("tau0", N)))
 tau0_mean = float(tau0.mean())
 tau0_sd = float(tau0.std(ddof=1))
+tau0_neg_mean = float(np.mean(v("tau0", N)))
 
 def ols(y, X):
     X = np.column_stack([np.ones(len(y))] + X)
@@ -168,7 +169,7 @@ coherence = {"paper4_months_18mo": [4.1, 7.7],
 
 out = {
     "cohort": {"n_with_both_slopes": len(rows), "n_positive": len(P), "n_negative": len(N),
-               "tau0_mean": tau0_mean, "tau0_sd": tau0_sd,
+               "tau0_mean": tau0_mean, "tau0_sd": tau0_sd, "tau0_neg_mean": tau0_neg_mean,
                "g_median": g_med, "g_mean": g_mean, "g_negative": g_neg,
                "frac_negative_slope": frac_neg_slope},
     "crossover": {"half_life_for_stop_at_3x_yr": hl_stop_3x,

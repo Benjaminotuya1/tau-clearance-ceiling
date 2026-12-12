@@ -9,14 +9,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 RES = os.path.join(ROOT, "results")
 
-TITLE = ("Potency is not the binding constraint: a kinetic calibration of what "
-         "tau-clearing modalities can and cannot achieve")
+TITLE = ("State versus flux in longitudinal tau PET: baseline burden, "
+         "soluble-pool reachability, and clinical-trial bounds in Alzheimer's disease")
 AUTHOR = "Benjamin Goodluck Otuya"
 AFFIL = ("Department of Human Physiology, Ahmadu Bello University, "
          "Zaria, Kaduna State, Nigeria")
 EMAIL = "otuyabenjamin2000@gmail.com"
 ORCID = "0009-0005-9583-6728"
-RUNNING = "Kinetic ceiling for tau clearance"
+RUNNING = "State versus flux in longitudinal tau PET"
 JOURNAL = "Neurobiology of Aging"
 PUBLISHER = "Elsevier"
 
@@ -149,24 +149,18 @@ def cover_letter(n_abs):
          "that decides the outcome."),
 
         ("The paper makes three claims, each supported by analysis reported in the "
-         "text. First, the arithmetic of turnover sets a ceiling that no binding "
-         "affinity can lift: a modality three times faster than physiological "
-         "clearance still leaves the pool growing unless the human turnover "
-         "half-life exceeds 57 years, and fails a 25%% reduction over two years "
-         "unless it exceeds 8.3 years. Across four orders of magnitude of plausible "
-         "half-lives the required multiplier runs from 1.0001 to 4.5, so the "
-         "ceiling is not an artefact of an unlucky parameter choice. "
-         "Second, in 545 participants with at least two tau PET scans from ADNI, 442 "
+         "text. First, in 545 participants with at least two tau PET scans from ADNI, 442 "
          "of whom also have paired clinical follow-up, measured accumulation is "
          "%0.1f%% per year (median), small enough relative to turnover that the "
-         "inequality is satisfied by a multiplier near 1.001: the algebra is "
-         "calibrated against data rather than asserted. Third, and most "
+         "turnover inequality is satisfied by a multiplier near 1.001. Second, and most "
          "importantly for biomarker design, the quantity that carries the clinical "
-         "signal is the tau level, not its rate: adding tau level to a model of "
-         "CDR-SB change raises R\u00b2 by 0.222 (partial F = 56.8), whereas adding "
-         "the rate raises it by 0.012 (F = 2.3), and this dissociation also holds "
-         "within person. The practical consequence is quantitative: a level-based "
-         "endpoint needs 15-22 participants per arm, a rate-based endpoint 67-286."
+         "signal is the tau level, not its rate: adding tau level to a model of CDR-SB "
+         "change raises R\u00b2 by 0.222 (partial F = 56.8), whereas adding the rate "
+         "raises it by 0.012 (F = 2.3), and this dissociation also holds within person. "
+         "Under a total-burden framing a level-based endpoint needs 15-22 participants "
+         "per arm against 67-286 for a rate endpoint; expressed on pathological excess "
+         "above the amyloid-negative baseline, the level requirement rises, and both "
+         "estimates are reported with their assumptions stated. "
          % (100 * J["cohort"]["g_median"])),
 
         ("The manuscript fits the " + JOURNAL + " because it bears on an aging-related "

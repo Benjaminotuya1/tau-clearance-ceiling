@@ -1,4 +1,4 @@
-"""Final QA on the built NOA package DOCXs; read-only assertions."""
+"""Final QA on the revised NOA package DOCXs; read-only assertions."""
 import os
 from docx import Document
 
@@ -22,25 +22,22 @@ checks = []
 def check(label, cond):
     checks.append((label, bool(cond)))
 
-# Manuscript: forbidden residue
 for bad in ["Paper 4", "0.18%", "0.358", "0.146", "0.312",
-            "positive Centiloid value", "Bulletin", "Springer", "BMB-D"]:
+            "positive Centiloid value", "Bulletin", "Springer", "BMB-D",
+            "UCBERKELEY_AMY_PVC"]:
     check("manuscript absent: %s" % bad, bad not in man)
 
-# Manuscript: corrected values present
-for good in ["Centiloid value of at least 25", "0.134", "0.354", "0.141",
-             "0.345", "0.307", "0.17%"]:
+for good in ["State versus flux", "Verification", "Sato et al. (2018)",
+             "23 \u00b1 6.4", "1.185", "0.244", "480", "760",
+             "0.049", "0.061", "0.17%"]:
     check("manuscript present: %s" % good, good in man)
 
-# Declarations and AI disclosure
-check("Declaration of interest present", "Declaration of interest" in man)
-check("Generative AI disclosure present", "Declaration of Generative AI" in man)
-check("Funding statement present", "Funding" in man)
-check("Data availability present", "Data availability" in man)
+for decl in ["Declaration of interest", "Generative AI", "Funding",
+             "Data availability", "Verification"]:
+    check("declaration present: %s" % decl, decl in man)
 
-# Reference count from DOI links
 n_doi = man.count("https://doi.org/")
-check("45 reference DOI links (got %d)" % n_doi, n_doi == 45)
+check("46 reference DOI links (got %d)" % n_doi, n_doi == 46)
 
 # SI: fixes landed
 check("SI S4 caption n=166", "(n = 166, amyloid-positive)" in si)
@@ -50,12 +47,9 @@ check("SI no old S2 header", "SUVR at 18 mo" not in si)
 check("SI TAU_6MM named", "UCBERKELEY_TAU_6MM" in si)
 check("SI AMY_6MM named", "UCBERKELEY_AMY_6MM" in si)
 check("SI split-window TAUPVC_6MM named", "UCBERKELEY_TAUPVC_6MM" in si)
-check("SI no legacy TAUPVC/AMY_PVC names",
-      "UCBERKELEY_TAUPVC" not in si.replace("UCBERKELEY_TAUPVC_6MM", "") and
-      "UCBERKELEY_AMY_PVC" not in si)
-
-# SI reference count
-check("SI 45 refs audit referenced", "45" in si)
+check("SI Note S3 present", "Note S3" in si)
+check("SI Note S2 present", "Note S2" in si)
+check("SI level excess rows present", "excess tau" in si and "756" in si and "484" in si)
 
 fails = [l for l, ok in checks if not ok]
 for l, ok in checks:
