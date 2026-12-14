@@ -43,14 +43,40 @@ measured accumulation        0.0414 SUVR/yr (0.0316 median); amyloid-negative 0.
 crossover, m = 3x            half-life > 57.1 yr to merely halt growth
                              half-life > 8.25 yr for 25% reduction in 2 yr
 required multiplier          m stays 1.0007-25.3 across half-lives of 1 d to 100 yr
-level vs rate (n = 442)      dR2 0.222 (partial F 56.8) vs 0.012 (F 2.3)
+level vs rate (n = 165, adjusted)  dR2 0.128 (F 39.5) vs 0.010 (F 2.53)
+                             unadjusted comparison: 0.222 (F 56.8) vs 0.012 (F 2.31)
 within person                dtau vs dCDR-SB r = 0.209 (0.058-0.350); rate r = 0.128 (-0.025-0.275)
-months bought (f = 0.2)      4.55 months over 18 mo (95% CI 3.23-6.48)
+                             adjusted within-person rate beta 1.88 (t 2.45, p = 0.015)
+months of delay (f = 0.2)    3.9 months over 18 mo (95% CI 2.6-5.6)
 power, rate endpoint         286/127/67/32/18 per arm at 0.02/0.03/0.0414/0.06/0.08
 power, level endpoint        15-22 per arm for a 20-25% reduction
 split-window (n = 228)       amyloid+: scan-1 level -> later slope r = 0.05 (p = 0.61)
                              amyloid+: early slope -> later slope r = 0.13 (p = 0.21)
 ```
+
+## Revision of December 2026 (NBA-26-973)
+
+Neurobiology of Aging returned the manuscript un-reviewed, objecting that the
+hypotheses were not stated, the cohort was under-described, cognitive status was
+missing from the models, and the prose did not meet the journal's standard. The
+revision addresses each point and changes the numbers:
+
+```
+analysis/rev1_models.py            refits every model with age, sex, education, APOE,
+                                   diagnosis and Centiloid; bootstrap of the level
+                                   coefficient; recomputes the months table
+analysis/make_figures_rev1.py      redraws Figures 1-3 from those coefficients
+results/rev1_models.json           every quantity reported in the revision
+figures/Fig*_rev1.png              the redrawn panels
+```
+
+The adjusted level coefficient is 1.26 points per year per SUVR (t = 6.29,
+bootstrap 95% CI 0.845-1.814), delta R2 = 0.128 against 0.222 unadjusted; the
+rate coefficient stays null (1.15, t = 1.59). Within person the rate is not
+exactly zero (beta 1.88, t = 2.45), so the dissociation is between participants
+rather than universal. The analysed sample is 165, not 166: one participant has
+no APOE record. Run `python analysis/rev1_models.py` then
+`FIG_REV1=figures python analysis/make_figures_rev1.py` to reproduce.
 
 ## Files
 
@@ -108,7 +134,7 @@ rerun.
 ## What is not claimed here
 
 The paper does not predict trial outcomes, does not assert that any specific
-modality will fail, and does not estimate a treatment effect. The months-bought
+modality will fail, and does not estimate a treatment effect. The months-of-delay
 quantity is an association-based upper bound derived from a cross-sectional
 CDR-SB-per-SUVR coefficient, reported with a bootstrap interval and with slow and
 fast drift variants.

@@ -843,10 +843,18 @@ declarations = [
     ("Declaration of interest", "The author declares no competing financial or non-financial interests."),
     ("Funding", "This research did not receive any specific grant from funding agencies in the public, "
                 "commercial, or not-for-profit sectors."),
-    ("Ethics approval and consent to participate", "This study is a secondary analysis of de-identified data "
-                "from the Alzheimer's Disease Neuroimaging Initiative. ADNI protocols were approved by the "
-                "institutional review boards of all participating sites and written informed consent was "
-                "obtained from all participants; no additional ethics approval was required for this analysis."),
+    ("Ethics approval and consent to participate", "This study is a secondary analysis of de-identified, "
+                "previously collected data from the Alzheimer's Disease Neuroimaging Initiative (ADNI). "
+                "Under the US federal human-subjects regulations (45 CFR 46, the Common Rule), research using "
+                "existing, de-identified information without interaction or intervention with living "
+                "individuals does not constitute human-subjects research requiring institutional review "
+                "board (IRB) review or approval, and the HIPAA Privacy Rule (45 CFR 164.514) treats such "
+                "de-identified information as non-protected health information; consistent with these "
+                "frameworks and the institutional guidelines governing secondary use of de-identified data, "
+                "no additional ethics committee approval was required. The parent ADNI protocols were reviewed "
+                "and approved by the IRBs of all participating sites, and written informed consent was "
+                "obtained from all ADNI participants at enrollment. This analysis redistributes no "
+                "participant-level records and preserves participants' privacy rights."),
     ("Data availability", "The analysis code, the summary result files and the figure scripts are available at "
                 "https://github.com/Benjaminotuya1/tau-clearance-ceiling. Participant-level derived "
                 "tables are not redistributed under the ADNI data-use agreement; the join table used "
